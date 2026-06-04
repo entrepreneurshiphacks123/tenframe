@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Voiceover via OpenAI TTS. Usage: gen_vo.sh <text.txt> <out.mp3> [voice]
+#   voices: coral (default, warm female), nova, sage, shimmer, alloy, onyx, echo, fable
+#   Tip: ~28-32 words ≈ 15s. Write the copy to fit the clip; don't over-write.
+set -euo pipefail
+[ $# -lt 2 ] && { echo "usage: gen_vo.sh <text.txt> <out.mp3> [voice]"; exit 1; }
+: "${OPENAI_API_KEY:?export OPENAI_API_KEY first}"
+TXT="$1"; OUT="$2"; VOICE="${3:-coral}"
+curl -s https://api.openai.com/v1/audio/speech \
+  -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" \
+  -d "$(python3 -c 'import json,sys;print(json.dumps({"model":"gpt-4o-mini-tts","voice":sys.argv[2],"input":open(sys.argv[1]).read().strip(),"instructions":"Warm, sincere, natural pacing. Match the emotional arc of the copy."}))' "$TXT" "$VOICE")" \
+  -o "$OUT"
+echo "saved $OUT"

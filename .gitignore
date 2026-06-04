@@ -1,0 +1,23 @@
+# secrets
+.env
+*.key
+
+# generated working media (users produce these per-project; don't commit)
+*.mp4
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.json
+.body.json
+.submit.json
+.result.json
+
+# but keep example assets if you add them intentionally
+!examples/**
+
+# os / editor
+.DS_Store
+*.swp
