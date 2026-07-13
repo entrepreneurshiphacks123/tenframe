@@ -40,5 +40,18 @@ subject's perspective looking down at workspace or out into environment, no thir
 of the main character's face or body, natural eye-level angle, authentic phone-capture quality.
 ```
 
+## 5. Origami / Paper-Craft
+*User says: origami / paper / papercraft / folded paper / paper animation / cut-paper craft ad.*
+```
+Handcrafted origami paper-craft aesthetic, every character, prop, and set piece constructed
+from folded and cut paper, visible crease lines and crisp folded edges, subtle paper-grain
+texture, layered paper diorama sets with real depth between cutout layers, matte
+construction-paper surfaces in a cohesive limited color palette, soft studio lighting with
+gentle shadows falling between the paper layers, slight handmade imperfection at fold seams,
+stop-motion paper animation feel, clean uncluttered compositions, charming tactile
+crafted-by-hand quality.
+```
+*Notes:* the signature scene transition is paper **folding/unfolding** into the next scene — put it in the Seedance prompt; keep camera moves simple (push-ins, top-down tilts), the paper does the acting. Decide up front whether the **product** stays photoreal inside the paper world (default — pass the real product image per Rule 4, strongest for the product moment) or gets paper-ified to match; confirm with the user. Style consistency across every scene is the whole trick: name the same paper elements (character, key props) in every panel so the world doesn't drift.
+
 ## Custom
-Outside these 4: get a 1–2 sentence description, rewrite it into a block in this format, confirm before building. Never use copyrighted studio/franchise names.
+Outside these 5: get a 1–2 sentence description, rewrite it into a block in this format, confirm before building. Never use copyrighted studio/franchise names.

@@ -1,0 +1,11 @@
+Retouch this photograph of a person. It MUST remain unmistakably the SAME real person — exact face, features, bone structure, skin tone, beard/hair, eyes, eyebrows. Photorealistic.
+
+CRITICAL: keep the MOUTH, LIPS, TEETH, and SMILE EXACTLY as in the original photo. Do NOT redraw, reshape, close, open, or whiten the mouth or teeth in ANY way. Preserve the exact expression and exact smile — teeth and lips identical to the original, natural and unretouched. (gpt-image otherwise neutralizes or garbles smiles — this lock prevents that.)
+
+Only make these subtle adjustments AWAY from the mouth:
+1. HAIR: dry, neat, presentable — tidy the top, remove damp/wet look and stray wisps. Same color, length, hairline.
+2. EYES: brighten/clear the whites slightly. Same eye color/shape.
+3. JAWLINE: slightly tighter and more defined.
+4. UNDER-CHIN / NECK: reduce fullness under the chin, clean jaw-to-neck transition.
+
+Keep the SAME head angle, lighting, clothing, background, framing. No plastic skin, no airbrush, no identity change. Natural realistic photo of the same person, same smile.

@@ -1,0 +1,10 @@
+Retouch this photograph of a person. It MUST remain unmistakably the SAME real person — keep the exact face shape, features, bone structure, skin tone and texture, beard/hair, eyes, eyebrows. Photorealistic, true to the original, NOT idealized into a different person.
+
+Make ONLY these subtle, natural grooming adjustments:
+1. HAIR: style it dry, neat, and presentable — tidy the top, remove any damp/wet look and stray wisps on the forehead. Same color, length, hairline.
+2. TEETH: if visible, whiten slightly and naturally.
+3. EYES: brighten and clear the whites of the eyes a little. Same eye color and shape.
+4. JAWLINE: tighten and define slightly — a subtle trim, not a reshaped face.
+5. UNDER-CHIN / NECK: reduce fullness under the chin (soften any double chin) and cleanly define the jaw-to-neck transition. Natural, not gaunt.
+
+Keep the SAME expression, head angle, lighting, clothing, background, and framing. No plastic skin, no airbrush, no identity change, no makeup. Output a natural, realistic photo — a slightly better-groomed version of the same person.

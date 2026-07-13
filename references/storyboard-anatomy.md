@@ -11,6 +11,7 @@ Exact spec of a Tenframe sheet + the prompt template.
 **2 — Legend box:** rounded rectangle, exactly 4 icons in a 2×2 grid, captions under each. Icons invented per topic (one is usually a clock = TIME).
 **3 — Divider:** one black full-width banner, white text `PART 1 — [LABEL] (15 SECONDS)`.
 **4 — 10-frame grid:** each card = number circle (1–10), ALL-CAPS label, "1.5s" tag (top-right), 1–2 legend icons, central illustration, 3–6 word caption. Mix ~7–8 action shots + 2–3 product/detail close-ups.
+  - **Motion notation (required on any movement shot):** draw a **subject motion arrow** (figure mid-stride, direction of travel), a **camera-move label** (`DOLLY BACK` / `TRACK WITH` / `PUSH IN` / `WHIP`), and **action/speed lines** on moving elements. The subject's **position must progress** across panels (not centered in every frame). For walk-and-talks this is mandatory — see `references/walk-and-talk.md`. A board without motion notation is a row of portraits, not a storyboard.
 **5 — Footer:** 4 columns — 🎬 VIDEO FLOW · 📷 CAMERA TIPS · ☀️ LIGHT & STYLE · [EXPERT NOTES renamed per topic].
 
 ## Prompt template

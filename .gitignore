@@ -18,6 +18,10 @@
 # but keep example assets if you add them intentionally
 !examples/**
 
+# personal character assets + per-project working dirs (never public)
+assets/
+projects/
+
 # os / editor
 .DS_Store
 *.swp
