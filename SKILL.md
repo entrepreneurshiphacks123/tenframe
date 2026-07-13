@@ -1,6 +1,6 @@
 ---
 name: tenframe
-description: Use when planning or storyboarding an AI video or video ad before generating it — building a 10-frame / 15-second "contact sheet" storyboard, then turning it into a Seedance 2.0 (or Veo/Sora) video with a synced voiceover. Triggers on "storyboard", "video ad", "storyboard an ad", "plan a video", "contact sheet", "shot list", "animatic", "seedance prompt", "veo prompt", "tenframe", "AI video plan", "turn this into a video", "origami ad", "paper animation".
+description: Use when planning or storyboarding an AI video or video ad before generating it — building a 10-frame / 15-second "contact sheet" storyboard, then turning it into a Seedance 2.0 (or Veo/Sora) video with a synced voiceover. Triggers on "storyboard", "video ad", "storyboard an ad", "plan a video", "contact sheet", "shot list", "animatic", "seedance prompt", "veo prompt", "tenframe", "AI video plan", "turn this into a video", "origami ad", "paper animation", "slice of life", "day in the life ad".
 ---
 
 # Tenframe — Storyboard → AI Video
@@ -49,7 +49,8 @@ Work in a fresh project folder. Each step has a script — run it.
 
 ## Reference files
 - `references/storyboard-anatomy.md` — sheet spec + the prompt template
-- `references/style-presets.md` — 5 style blocks (Premium 3D / Claymation / UGC / POV / Origami Paper-Craft)
+- `references/style-presets.md` — 6 style blocks (Premium 3D / Claymation / UGC / POV / Origami Paper-Craft / Cinematic Slice-of-Life)
+- `references/slice-of-life.md` — the slice-of-life format: per-beat rendering (3-5 beats hard-cut, not one 15s prompt), synthetic character identity sheets for invented archetypes, between-beat continuity rules, 5-point audit, DTC recipes. Read before boarding any day-in-the-life / ritual / quiet-moment ad.
 - `references/walk-and-talk.md` — what a walk-and-talk is + how to board motion (arrows, camera moves, station blocking). Read before boarding any walking/moving shot.
 - `references/seedance-conversion.md` — storyboard → Seedance: the `@`-reference grammar, camera language, fal endpoints + pricing
 - `references/character-sheet.md` — **Step 0:** build a photoreal likeness lock for a recurring character (real face → retouch → pupil-level → turnaround + expressions + full-body). Read before any video featuring a recurring person.

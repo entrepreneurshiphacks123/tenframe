@@ -53,5 +53,16 @@ crafted-by-hand quality.
 ```
 *Notes:* the signature scene transition is paper **folding/unfolding** into the next scene — put it in the Seedance prompt; keep camera moves simple (push-ins, top-down tilts), the paper does the acting. Decide up front whether the **product** stays photoreal inside the paper world (default — pass the real product image per Rule 4, strongest for the product moment) or gets paper-ified to match; confirm with the user. Style consistency across every scene is the whole trick: name the same paper elements (character, key props) in every panel so the world doesn't drift.
 
+## 6. Cinematic Slice-of-Life
+*User says: slice of life / cinematic / day in the life / morning routine / ritual / quiet moment. This look pairs with a different pipeline: read `references/slice-of-life.md` (per-beat rendering + character identity sheet) before boarding.*
+```
+Ultra-realistic cinematic live-action aesthetic, natural available light from windows or
+practical lamps, soft film-like color grade with gentle warmth, shallow depth of field with
+soft background falloff, intimate steady framing, true-to-life skin texture and fabric
+detail, lived-in domestic settings with natural believable clutter, muted authentic color
+palette, quiet contemplative tone, documentary-adjacent realism with cinema-grade lighting.
+```
+*Notes:* non-verbal format. No dialogue, ambient sound or light instrumental only, hard cuts between beats, product incidental and never pitched.
+
 ## Custom
-Outside these 5: get a 1–2 sentence description, rewrite it into a block in this format, confirm before building. Never use copyrighted studio/franchise names.
+Outside these 6: get a 1–2 sentence description, rewrite it into a block in this format, confirm before building. Never use copyrighted studio/franchise names.

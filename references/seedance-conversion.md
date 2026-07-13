@@ -13,6 +13,36 @@ Seedance 2.0 takes image + text references and does native audio, physics, and c
 5. **Audio = environment/foley only for ads** — "no background music, no dialogue/voiceover" (add the VO in post). Native music is generic; ambient reads as real.
 6. **Always add negatives** — "no on-screen text, no extra characters, no warped hands, no scene cuts mid-shot, no style drift."
 
+## The 5-layer prompt stack (order matters)
+**Subject → Action → Camera → Style → Constraints.** Subject first pins identity; action gives the kinetic anchor; camera locks framing; style flavors without hijacking motion; constraints close as guardrails.
+- **Separate subject movement from camera movement.** "spinning camera around a dancing person" confuses the model; "the dancer spins slowly, camera holds fixed framing" is two clean directives.
+- **One subject is safest.** Two work if spatially separated; three or more is unreliable.
+- **Speed modifiers:** imperceptible / slow / gentle (safest default) → smooth / controlled → dynamic / swift (caution). **"fast" is the most dangerous word in Seedance** — fast camera + fast subject + busy scene = jitter. Make only ONE element fast.
+- **Compound camera moves: sequence, don't stack.** "start: slow dolly-in, then: gentle pan right for the final 2 seconds."
+
+## Style layer: lighting is the biggest lever
+Lighting has the single largest quality impact of any prompt element. If a prompt is weak, add lighting first.
+- **Lighting:** golden hour (best quality-per-word), rim light against dark background, soft key from 45 degrees (talking heads), overcast diffused light (kills flicker), motivated lighting from practical source, volumetric fog, chiaroscuro.
+- **Grade:** teal and orange, bleach bypass, warm/amber, crushed blacks, pastel.
+- **Film anchors:** "cinematic film tone, 35mm" (most reliable), 16mm handheld, anamorphic lens flare, documentary-style handheld.
+- ⚠️ "Cinematic" alone is unpredictable — always pair with texture, lighting, or a film reference.
+- ⚠️ "glow / glimmer / glints" invite specular flicker — use "steady intensity" or "diffuse" instead.
+
+## Quality constraint suffix (append to every generation)
+Character prompts always carry: avoid jitter, avoid bent limbs, avoid identity drift, avoid temporal flicker, no distortion, maintain face consistency. Then the universal suffix: `sharp clarity, natural colors, stable picture, no blur, no ghosting, no flickering`.
+
+## Arrow-path camera direction (FPV one-shots)
+For multi-waypoint continuous camera flights (fly over the roof → in the window → through the interior), text direction fails: Seedance honors 2-3 beats and renders the rest as cuts. Encode the path VISUALLY instead:
+1. Generate the starting frame (gpt-image-2 or a real photo). It must show every space the path passes through, in the deploy aspect ratio.
+2. Draw a **red arrow** tracing the exact flight path (Figma/Photoshop/iPad): tail = camera start, waypoints in order, arrowhead = end. Straight push, orbit, multi-waypoint architectural reveal, or spiral all work.
+3. Add a **FOLLOW ARROW** label top-right: yellow or white bold sans-serif, 20-30pt. Without the label the arrow gets treated as scene content.
+4. Render via `reference-to-video` (NOT image-to-video — the annotated frame must be a reference, not literal frame 1) with a prompt like:
+   > @Image1 is the starting frame with a red arrow camera path and a FOLLOW ARROW label. Treat the red arrow strictly as the camera's flight path: start at the tail, pass every waypoint in order, end at the arrowhead, as ONE continuous smooth FPV tracking shot with no cuts. Match the scene, lighting, and subjects of @Image1 exactly. Do not render the red arrow, the FOLLOW ARROW label, or any guide markers. No cuts, no jitter, no warped geometry, no on-screen text. sharp clarity, natural colors, stable picture, no blur, no ghosting, no flickering.
+5. QC: if the arrow bleeds into any frame, regenerate with the negative reinforced — never mask it in post.
+
+## Multimodal reference budget
+Seedance 2.0 accepts up to **9 reference images + 3 video clips (camera-motion/pacing reference) + 3 audio tracks** in one generation. Our pipeline currently passes images only; verify fal's schema for video/audio reference params before relying on them.
+
 ## Native `@` reference grammar
 fal assigns each reference image a role; refer to them in the prompt as `@Image1`, `@Image2`, … in the order you pass them to `render_seedance.sh`.
 
