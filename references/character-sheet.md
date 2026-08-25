@@ -1,5 +1,33 @@
 # Character Reference Sheet — Step 0 (consistent characters)
 
+> ## ⚠️ READ FIRST — the Seedance likeness gate (verified 2026-08-05)
+>
+> Seedance rejects **photorealistic human faces** in reference images:
+> `content_policy_violation` / `partner_validation_failed` (ByteDance's own ModelArk name:
+> `InputImageSensitiveContentDetected.PrivacyInformation`). The gate is **upstream at ByteDance**,
+> so it fires identically on fal, Replicate, OpenRouter, Higgsfield and Freepik. Origin: a Feb 2026
+> incident where an uploaded face photo produced an unauthorised voice/likeness; ByteDance then
+> suspended real-person reference input model-wide.
+>
+> **The gate is PROVENANCE-based, not photorealism-based.** Tested directly: an identical photoreal
+> 12-face sheet was **BLOCKED** when made by gpt-image-2 and **PASSED** when made by **Seedream**,
+> with the identity transferring cleanly into the render. ByteDance recognises its own output.
+>
+> **So, routing by character type:**
+>
+> | Character | Sheet generator | Renderer |
+> |---|---|---|
+> | **Synthetic / invented** (archetype, cast family, fictional spokesperson) | `gen_sheet_seedream.sh` ✅ | Seedance fine |
+> | **Real person** (founder, the user, a hired actor) | this file's capture pipeline | **NOT Seedance.** Use Runway Gen-4 References / Kling / Veo / self-hosted Wan |
+>
+> Do **not** route a real person's face through Seedream to dodge the gate. The gate exists because of
+> a genuine likeness-abuse incident; for a real person you need their consent and a renderer whose
+> policy is impersonation-based (Runway) rather than blanket-blocking. Seedream-laundering a real face
+> is a ToS problem and an ethics problem, not a clever workaround.
+>
+> Reported "bypass" tricks (scenery overlays, red-cross banners, crops) are contested in the wild and
+> explicitly described by some sources as designed-to-fail. Do not build production on them.
+
 Build a **photoreal likeness lock** for a recurring character (a founder, the user, a spokesperson) so the video model holds the same face/build across every shot. This is the upstream asset: build once, then pass it as a reference image into `gen_sheet.sh` and `render_seedance.sh` for every storyboard/render.
 
 > A line of text ("a 35yo man with a beard") drifts. A model sheet — the same person from every angle + expression on one image — doesn't. Same lesson as Rule 4 (pass the real asset, don't describe it).
@@ -44,3 +72,38 @@ export OPENAI_API_KEY=$(security find-generic-password -s OPENAI_API_KEY -w)
 
 ## Reference build
 A finished sheet lives at `assets/characters/<name>/` (local-only, gitignored): master sheet + 4 body shots + 9 face stills + cutouts, with a `README.md` describing the person's locked look.
+
+---
+
+## Synthetic characters — the fast path (no capture needed)
+
+For an **invented** character (cast family, archetype, fictional spokesperson) skip the whole capture/retouch pipeline. One Seedream call produces a usable identity sheet:
+
+```bash
+export FAL_API_KEY=$(security find-generic-password -s FAL_API_KEY -w)
+scripts/gen_sheet_seedream.sh identity_prompt.txt character_sheet.png
+# then pass it straight into the render
+scripts/render_seedance.sh beat1.txt beat1.mp4 5 9:16 character_sheet.png
+```
+
+Sheet prompt layout: full-body turnaround (front / 3-4 / profile / back) + head turnaround + expression row + a **specific** character description. Specificity carries the lock — "Warm hazel eyes, faint freckles across the bridge of the nose, 168cm" beats "pretty brunette."
+
+**Reuse verbatim description tokens** in every downstream prompt. "Emerald eyes" every single time, never drifting to "green eyes." Token drift is identity drift.
+
+## Scale path — LoRA (when a reference sheet stops holding)
+
+A reference sheet starts drifting past roughly **10-20 separate generations**. For a campaign that needs one character across dozens of clips, train the identity into weights instead of re-inferring it every render:
+
+1. Generate 12-25 stills of the character with Seedream (varied angle, expression, lighting, framing).
+2. Train a character LoRA on **Flux.1 Dev** (stills) and/or **Wan 2.2+** (video). Roughly **$5-20 and under an hour** on a cloud trainer; ~$4-5 per 1000 steps on fal.
+3. Generate unlimited on-model stills, or render video directly from the Wan LoRA.
+
+**Wan 2.2+ is the gate-free lane:** Apache 2.0 open weights, self-hostable, **no likeness classifier at all**, ~$0.10/s flat on fal. For the specific failure where a face holds on frame 1 then drifts as the character turns or smiles, the practitioner fix is the **"Stand-In" preprocessor workflow** (ComfyUI/Civitai) which trains identity-under-change rather than identity-at-one-pose.
+
+Practitioner consensus stack, in order of volume:
+
+| Volume | Approach | Why |
+|---|---|---|
+| One spot | Seedream sheet → Seedance | Cheapest, fastest, no training |
+| A campaign | Seedream sheet → Runway Gen-4 References / Kling Elements / Vidu Q2 | Real reference features, no ByteDance gate |
+| High volume | Flux/Wan character LoRA → Wan 2.2+ self-hosted | Trained identity, zero drift, no per-second billing |

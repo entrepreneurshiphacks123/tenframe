@@ -48,3 +48,13 @@ VISUAL STYLE: [PASTE STYLE BLOCK]
 
 > If a real product/person appears, pass its image as a reference to the generator
 > (see `gen_sheet.sh`) — describe it briefly in words; the reference image guarantees fidelity.
+
+## The 180-degree line (added 2026-08-12, caught by Steven on the Shelf board)
+Generated storyboard panels LOVE to mirror geometry between panels. Before writing
+any sheet prompt, DECLARE THE AXIS in one sentence and repeat it per panel: which
+side of frame the key set piece lives on, which way the subject faces, and that no
+camera ever crosses the line ("the wall is frame-LEFT, the host on its RIGHT facing
+LEFT, in every panel; never mirror"). When regenerating individual panels, anchor to
+reference panels that are ON the correct side of the line — anchoring to a flipped
+panel propagates the flip. Human review of the assembled board specifically checks
+screen direction before any video renders.

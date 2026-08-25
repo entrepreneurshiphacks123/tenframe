@@ -64,5 +64,29 @@ palette, quiet contemplative tone, documentary-adjacent realism with cinema-grad
 ```
 *Notes:* non-verbal format. No dialogue, ambient sound or light instrumental only, hard cuts between beats, product incidental and never pitched.
 
+## 7. Exaggerated 3D Explainer
+*User says: 3D explainer / weird 3D / big head character / "what actually happens when" / science short / viral 3D animation / Zack-style. Vertical short-form. This look pairs with a different pipeline: read `references/explainer-3d.md` (idea filter, character bible, shot list, QC gate) before boarding.*
+```
+Exaggerated stylized 3D animation, surreal character proportions with oversized heads and
+small bodies, big expressive eyes and pushed cartoon facial expressions, slightly uncanny
+but appealing character design, hyperdetailed dreamlike environments with dense props and
+depth, saturated punchy color palette, strong volumetric lighting and rim light, glossy and
+soft-matte material mix, aggressive cinematic framing with extreme angles and shallow depth
+of field, high-contrast render, playful weird physics, polished short-form animation look.
+```
+*Notes:* 9:16 vertical, 20 to 60 seconds, 8 to 12 visual beats. **The likeness gate applies to this style too** (verified 2026-08-25): a cartoon character sheet from Seedream was rejected by Seedance. The gate is unstable session to session, so probe the sheet at 4s/480p first (input bounces are free), then fall back to character-in-TEXT plus a humanless location plate. Read `references/explainer-3d.md` before rendering. Negatives to append every time: `no photorealistic humans, no uncanny valley realism, no flat 2D rendering, no stock-photo composition, maintain exaggerated proportions`. Every shot needs one camera intent and one action. Narration comes from `gen_vo.sh`, never from the model.
+
+## 8. POV Documentary
+*User says: time travel vlog / POV documentary / "I went to X" / history vlog / first-person doc / selfie vlog / immersive documentary. This look pairs with a different pipeline: read `references/pov-doc.md` (host fork, scene structure, issue checklist, cost ladder) before boarding.*
+```
+Handheld first-person selfie-vlog documentary aesthetic, wide-angle front-facing phone camera
+with mild barrel distortion, host's arm extended holding the camera so the face fills the
+near frame with the world behind, natural handheld sway and micro-shake, available natural
+light, fine film grain, true skin texture and real fabric detail, period-accurate living
+environment with people going about ordinary business in the background, muted documentary
+color grade, no music, ambient diegetic sound only, present-tense you-are-there realism.
+```
+*Notes:* 16:9. Scenes of roughly 28 seconds, about 7 to a 3-minute episode, fired in parallel. **Different from Style 4 (POV-Style Ad)**: Style 4 is hands-only with no face on camera, this one is a talking host whose face is the anchor. Decide the host fork before anything else, because a real photoreal face cannot render on Seedance and moves the whole job to Runway, Kling, Veo, or Wan. Dialogue goes in double quotes inside the prompt (quotes trigger lip-sync on 2.5). Ambient audio only, never a music bed.
+
 ## Custom
-Outside these 6: get a 1–2 sentence description, rewrite it into a block in this format, confirm before building. Never use copyrighted studio/franchise names.
+Outside these 8: get a 1–2 sentence description, rewrite it into a block in this format, confirm before building. Never use copyrighted studio/franchise names.

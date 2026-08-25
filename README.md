@@ -1,13 +1,27 @@
 # Tenframe
 
-**Storyboard → AI video, the right way.** Tenframe is a Claude Code / Claude.ai skill that turns an idea into a **10-frame storyboard contact sheet**, then into a finished short video (Seedance 2.0) with a synced voiceover — keeping your character, setting, and **real product** consistent across every shot.
+**Storyboard → AI video, the right way.** Tenframe is a Claude Code / Claude.ai skill that turns an idea into a **10-frame storyboard contact sheet**, then into a finished short video (Seedance 2.5) with a synced voiceover — keeping your character, setting, and **real product** consistent across every shot.
 
 It exists because "ask an AI video model for 10 shots" drifts badly. A single contact sheet used as a reference is the consistency anchor. Tenframe enforces the workflow that actually ships: **script first → storyboard → video → audio**.
 
 ## What you get
-- A reusable skill (`SKILL.md`) that co-writes the script with you, builds the storyboard, and runs the pipeline.
+- A reusable skill (`SKILL.md`) that co-writes the script with you, asks which of **8 visual styles** you want, builds the storyboard, and runs the pipeline.
 - Battle-tested scripts (`scripts/`) for the fiddly parts — fal rendering, voiceover, and ffmpeg assembly — so it's reliable even on smaller models.
-- Reference guides for the storyboard spec, style presets, and the Seedance prompt grammar.
+- Reference guides for the storyboard spec, the style menu, scriptcraft, and the Seedance 2.5 prompt grammar.
+
+## The 8 styles
+Tenframe asks which look you want before it builds anything. Three of them carry their own pipeline file.
+
+| # | Style | Format |
+|---|---|---|
+| 1 | Premium 3D Animation | any |
+| 2 | Claymation | any |
+| 3 | Realistic UGC Ad | any |
+| 4 | POV-Style Ad (hands only) | any |
+| 5 | Origami / Paper-Craft | any |
+| 6 | Cinematic Slice-of-Life | `references/slice-of-life.md` |
+| 7 | Exaggerated 3D Explainer | 9:16, 20-60s. `references/explainer-3d.md` |
+| 8 | POV Documentary (time-travel vlog) | 16:9, ~3 min. `references/pov-doc.md` |
 
 ## Quickstart
 1. **Install** — clone, then make the skill discoverable (see [SETUP.md](SETUP.md)):
@@ -16,25 +30,28 @@ It exists because "ask an AI video model for 10 shots" drifts badly. A single co
    ln -s "$(pwd)/tenframe" ~/.claude/skills/tenframe   # Claude Code
    ```
 2. **Keys** — export `FAL_API_KEY` (video) and `OPENAI_API_KEY` (storyboard image + VO). See [SETUP.md](SETUP.md).
-3. **Use it** — in Claude, say *"storyboard a 30s video ad for &lt;brand&gt;"* (or `/tenframe`). It will co-write the script, confirm aspect ratio + duration, build the sheet, and run the pipeline.
+3. **Use it** — in Claude, say *"storyboard a 30s video ad for &lt;brand&gt;"* (or `/tenframe`). It will co-write the script, ask which style you want, confirm aspect ratio + duration, build the sheet, and run the pipeline.
 
 ## The pipeline
-`creative direction → sheet prompt → gen_sheet.sh → gen_vo.sh → seedance prompt → render_seedance.sh → assemble.sh`
+`creative direction → style choice → sheet prompt → gen_sheet_seedream.sh → gen_vo.sh → seedance prompt → render_seedance.sh → assemble.sh`
 
 Each step is in `SKILL.md`. The scripts:
 
 | Script | Does |
 |---|---|
-| `scripts/gen_sheet.sh` | Storyboard contact sheet (gpt-image-2; pass your real product/founder photo as a reference) |
+| `scripts/gen_sheet_seedream.sh` | **Default** storyboard contact sheet (Seedream 5; pass your real product photo as a reference). Its output clears Seedance's likeness gate |
+| `scripts/gen_sheet.sh` | Legacy fallback (gpt-image-2). Never for photoreal humans headed to Seedance |
 | `scripts/gen_vo.sh` | Voiceover (OpenAI TTS) |
-| `scripts/render_seedance.sh` | Seedance 2.0 reference-to-video on fal (aspect/duration args, payload-safe) |
+| `scripts/render_seedance.sh` | Seedance 2.5 reference-to-video on fal (4-30s single pass; image/video/audio refs routed by extension; payload-safe) |
 | `scripts/assemble.sh` | Concat clips + fit VO + mix over ducked ambient |
 
 ## Model
 Best on **Claude Opus** (the creative-direction step benefits most). On **Sonnet** it stays reliable **as long as you run the bundled scripts** rather than improvising the API/ffmpeg calls — they encode the gotchas. See the MODEL NOTE at the top of `SKILL.md`.
 
 ## Cost (per video, approx)
-Seedance Fast 720p ≈ **$0.24/sec** → 15s ≈ ~$3.60, 30s ≈ ~$7.20. Plus a few cents for the storyboard image and TTS. Validate at 5s (~$1.20) before committing.
+Seedance 2.5 720p ≈ **$0.47/sec** → 15s ≈ ~$7, 30s ≈ ~$14. At 480p ≈ **$0.22/sec** → 30s ≈ ~$6.60. Plus a few cents for the storyboard image and TTS.
+
+**Always iterate at 480p, then re-fire the locked prompt at 720p.** The 2.0 fast tier (`TENFRAME_TIER=fast`, ~$0.24/sec, 4-15s) is there for a cheap smoke test. Rates verified on fal 2026-08-11; check fal for current.
 
 ## License
 MIT — see [LICENSE](LICENSE).

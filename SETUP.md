@@ -10,8 +10,8 @@ You need two keys, exported as environment variables:
 
 | Var | For | Get it |
 |---|---|---|
-| `FAL_API_KEY` | Seedance video rendering | https://fal.ai (official ByteDance partner) |
-| `OPENAI_API_KEY` | Storyboard image (gpt-image-2) + voiceover (TTS) | https://platform.openai.com |
+| `FAL_API_KEY` | Seedream storyboard sheets + Seedance 2.5 video | https://fal.ai (official ByteDance partner) |
+| `OPENAI_API_KEY` | Voiceover (TTS), and the legacy gpt-image-2 sheet fallback | https://platform.openai.com |
 
 Export them in your shell profile (`~/.zshrc` / `~/.bashrc`):
 ```bash
@@ -38,10 +38,11 @@ python3 -c "import json,base64; print('py ok')"
 ```
 
 ## 5. Run a cheap end-to-end test
-Validate at 5 seconds (~$1.20) before a full render — make a 1-clip test with one reference image:
+Validate at 480p before any full render. A 5-second 2.5 probe is ~$1.10:
 ```bash
-scripts/render_seedance.sh prompt.txt test.mp4 5 9:16 sheet.png
+TENFRAME_RES=480p scripts/render_seedance.sh prompt.txt test.mp4 5 9:16 sheet.png
 ```
+Cheaper still, the 2.0 fast tier (~$1.20 for 5s): `TENFRAME_TIER=fast scripts/render_seedance.sh ...`
 
 ## Troubleshooting
 - **`submit failed` from fal** — check `FAL_API_KEY`; a 401 means bad key, a 405 on a GET is normal (key is fine).
