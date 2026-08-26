@@ -64,6 +64,8 @@ Directorial rules:
 
 Creative direction still comes first (Hard Rule 1): co-write archetype + setting + emotional arc with the user before generating the sheet or the beats.
 
+**STOP. Show the identity sheet and the beat board to the user and get an explicit yes before rendering any beat (SKILL.md Rule 1, Gate B). Script approval is not board approval.**
+
 ## Step C: render each beat
 
 One `render_seedance.sh` call per beat, identity sheet as the reference image:

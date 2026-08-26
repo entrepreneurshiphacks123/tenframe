@@ -90,6 +90,8 @@ seed. Real person: build the sheet per `character-sheet.md` and switch renderer 
 **humanless**. Myth-corrected, period-accurate, no modern elements. Humanless plates clear the
 likeness gate and double as the b-roll source.
 
+**STOP. Show the plates and the board to the user and get an explicit yes before any render (SKILL.md Rule 1, Gate B). Script approval is not board approval.**
+
 **Step 4: Fire all scenes in parallel.** One message, many `render_seedance.sh` calls. Wall-clock
 is roughly one clip's render, not the sum. Per scene:
 

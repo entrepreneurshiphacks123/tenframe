@@ -5,12 +5,12 @@
 It exists because "ask an AI video model for 10 shots" drifts badly. A single contact sheet used as a reference is the consistency anchor. Tenframe enforces the workflow that actually ships: **script first → storyboard → video → audio**.
 
 ## What you get
-- A reusable skill (`SKILL.md`) that co-writes the script with you, asks which of **8 visual styles** you want, builds the storyboard, and runs the pipeline.
+- A reusable skill (`SKILL.md`) that co-writes the script with you, asks which of **13 visual styles** you want, builds the storyboard, and runs the pipeline.
 - Battle-tested scripts (`scripts/`) for the fiddly parts — fal rendering, voiceover, and ffmpeg assembly — so it's reliable even on smaller models.
 - Reference guides for the storyboard spec, the style menu, scriptcraft, and the Seedance 2.5 prompt grammar.
 
-## The 8 styles
-Tenframe asks which look you want before it builds anything. Three of them carry their own pipeline file.
+## The 13 styles
+Tenframe asks which look you want before it builds anything. Three of them carry their own pipeline file, and every one of them has a named AI tell to check before shipping (`references/ai-tells.md`).
 
 | # | Style | Format |
 |---|---|---|
@@ -22,6 +22,11 @@ Tenframe asks which look you want before it builds anything. Three of them carry
 | 6 | Cinematic Slice-of-Life | `references/slice-of-life.md` |
 | 7 | Exaggerated 3D Explainer | 9:16, 20-60s. `references/explainer-3d.md` |
 | 8 | POV Documentary (time-travel vlog) | 16:9, ~3 min. `references/pov-doc.md` |
+| 9 | 2D Cel Body-World (hand-drawn) | any |
+| 10 | Chalkboard Explainer | any |
+| 11 | Brick-Built Toy Animation | any |
+| 12 | In-Car Confessional | any |
+| 13 | Two-Hander Podcast | any |
 
 ## Quickstart
 1. **Install** — clone, then make the skill discoverable (see [SETUP.md](SETUP.md)):

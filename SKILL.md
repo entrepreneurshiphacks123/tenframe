@@ -27,7 +27,7 @@ Work in a fresh project folder. Each step has a script — run it.
 
 0. **(Recurring character) Build/load a character sheet FIRST.** If the video features a person who must look consistent (a founder, the user, a spokesperson), lock their likeness before storyboarding — see `references/character-sheet.md` and `scripts/character_sheet/`. If they already have a canonical sheet (kept under `assets/characters/<name>/`, local-only), just load and pass it as the reference image. This is the upstream fix for "the face keeps changing."
 1. **Creative direction (co-write FIRST).** Get the *story* before any pixels (Rule 1). Confirm **aspect ratio + duration** (Rule 2). Present the beat arc as a draft, get approval.
-2. **Pick the STYLE — ASK, never assume.** Present the styles from `references/style-presets.md` as a numbered list with their one-line "user says" triggers, plus "9. Something else (describe it)". Ask which one, and wait for an answer before building anything. If the user already named a look ("make it claymation", "a POV history vlog"), map it to the numbered style, state which one you matched, and confirm. Styles **6, 7, and 8 each pair with their own pipeline file** — read it before boarding:
+2. **Pick the STYLE — ASK, never assume.** Present the styles from `references/style-presets.md` as a numbered list with their one-line "user says" triggers, plus "14. Something else (describe it)". Ask which one, and wait for an answer before building anything. If the user already named a look ("make it claymation", "a POV history vlog"), map it to the numbered style, state which one you matched, and confirm. Styles **6, 7, and 8 each pair with their own pipeline file** — read it before boarding:
 
    | # | Style | Also read |
    |---|---|---|
@@ -39,17 +39,29 @@ Work in a fresh project folder. Each step has a script — run it.
    | 6 | Cinematic Slice-of-Life | `references/slice-of-life.md` |
    | 7 | Exaggerated 3D Explainer (vertical short) | `references/explainer-3d.md` |
    | 8 | POV Documentary (time-travel vlog) | `references/pov-doc.md` |
+   | 9 | 2D Cel Body-World (hand-drawn, inside-the-body) | `references/explainer-3d.md` for structure |
+   | 10 | Chalkboard Explainer | none |
+   | 11 | Brick-Built Toy Animation | none |
+   | 12 | In-Car Confessional | none |
+   | 13 | Two-Hander Podcast | none |
 
 3. **Build the sheet prompt** — fill `references/storyboard-anatomy.md` with a style block from `references/style-presets.md`.
-4. **Generate the sheet** — **`scripts/gen_sheet_seedream.sh <prompt.txt> <sheet.png> [w] [h] [ref1 ref2 ...]` is the DEFAULT for every sheet** (Seedream; passing refs switches it to the v5 edit endpoint, up to 10). Pass the real product image as a reference (Rule 4). `scripts/gen_sheet.sh` (gpt-image-2) is legacy fallback only, and never for photoreal humans headed to Seedance (Rule 11).
+4. **Generate the sheet, then STOP and get approval (Gate B, Rule 1).** Show the user the sheet and wait for a yes before step 5. — **`scripts/gen_sheet_seedream.sh <prompt.txt> <sheet.png> [w] [h] [ref1 ref2 ...]` is the DEFAULT for every sheet** (Seedream; passing refs switches it to the v5 edit endpoint, up to 10). Pass the real product image as a reference (Rule 4). `scripts/gen_sheet.sh` (gpt-image-2) is legacy fallback only, and never for photoreal humans headed to Seedance (Rule 11).
 5. **Write + generate the VO** — `scripts/gen_vo.sh <vo.txt> <vo.mp3> [voice]`.
 6. **Convert to Seedance prompt(s)** — `references/seedance-conversion.md`. Seedance 2.5 renders up to 30s in ONE pass: a 30s spot = two 15s sheets passed together in one prompt. Beyond 30s = multiple clips.
 7. **Render** — `scripts/render_seedance.sh <prompt.txt> <clip.mp4> <duration> <aspect> <sheet.png> [product.png] [person.png]`.
-8. **Assemble** — `scripts/assemble.sh <final.mp4> <vo.mp3> <clip1.mp4> [clip2.mp4 ...]` (concats clips, fits VO to length, mixes VO over ducked ambient).
+8. **Assemble** — `scripts/assemble.sh <final.mp4> <vo.mp3> <clip1.mp4> [clip2.mp4 ...]` (concats clips, fits VO to length, mixes VO over ducked ambient). Optional music bed: `TENFRAME_MUSIC=bed.mp3` (see `gen_music.sh`), sidechain-ducked under the VO.
+9. **Caption, then deliver (Rule 13).** Only once the VO is FINAL. Align, write `.ass`, burn in. A cut without captions is not delivered.
 
 ## Hard Rules (the lessons — do not skip)
 
 1. **Creative direction before generation — ALWAYS, even on "just build it."** Don't invent the story/angle/POV. Co-write the beat arc and get sign-off first. "Just build it" means *don't ask 20 questions* — state the angle + assumptions in one pass and confirm. A finished storyboard before the script is agreed = the cardinal failure.
+
+   **TWO sign-off gates, not one. Both are hard stops.**
+   - **Gate A, the script.** Never board before the beat arc is agreed.
+   - **Gate B, the storyboard.** After the sheet renders, **PUT IT IN FRONT OF THE USER AND WAIT.** Reading the file into your own context is not showing it, that only shows you. Open it (`open` on macOS, `xdg-open` on Linux, `start` on Windows) or send it as a file, then stop. Do not write the Seedance prompt, do not fire a render, do not generate plates. The sheet costs cents and the render costs dollars, so the board is the last cheap place to catch a wrong character, a wrong product, a dead beat or a crossed axis.
+
+   The violation, by name: generating the sheet and firing the render in the same turn because the script was already approved. Script approval is not board approval. It happened on the TinyShield explainer, 2026-08-25, and the render fired on a board the user had never seen.
 2. **Confirm STYLE + FORMAT before generating — style number, aspect ratio, duration.** Default paid-social is **9:16 vertical**, not 16:9. Never assume. Seedance 2.5 renders up to **30s in a single pass** (structure a 30s arc across two sheets in one prompt, e.g. pain → payoff); beyond 30s = multiple clips via `assemble.sh`. The 2.0 cheap-test tier still caps at 15s.
 3. **On-screen text → post overlay, never the model.** AI video/image garble logos, ingredient lists, claims ("NAC"→"NNA"). If text must be exact, add it in post; the VO can carry it. If the user dislikes overlays, leave the model's footage as-is rather than forcing text.
 4. **Never let the model invent the product/person.** If a real product or founder image exists, pass it as a **reference image** (`gen_sheet.sh` and `render_seedance.sh` both take reference images). The image guarantees fidelity — the words don't. Keep text descriptions short. For a **recurring person**, the strongest reference is a **character sheet** (Step 0 / `references/character-sheet.md`) — real face, every angle + expression, pupils leveled — not a single still.
@@ -59,11 +71,16 @@ Work in a fresh project folder. Each step has a script — run it.
 8. **Never name copyrighted studios in image prompts** ("Pixar"/"Disney"/"Aardman"). Use the descriptive style blocks — written to clear moderation.
 9. **Storyboards SHOW motion — they are not portraits.** Every panel encodes movement with boarding vocabulary: a subject **motion arrow** (figure drawn mid-stride), a **camera-move label** (`DOLLY BACK` / `TRACK WITH` / `PUSH IN`), **action/speed lines** on moving elements, and a subject **position that PROGRESSES** panel to panel. A row of centered portraits is a failed board. Prompt the image model for these arrows/labels explicitly. (See `references/walk-and-talk.md`.)
 10. **Walk-and-talk = continuous motion through space.** The subject walks the WHOLE time; the camera tracks backward with them (parallax = travel); chaos/gags are **stations** they walk PAST; the camera stops only at the payoff. It is NOT a talking-head, NOT VO-over-b-roll, NOT chaos around a stationary host. Reference: Dollar Shave Club. (See `references/walk-and-talk.md`.)
-11. **Photoreal humans in a Seedance reference → build the sheet with SEEDREAM.** Seedance rejects photorealistic faces in `image_urls` (`partner_validation_failed`); the gate is ByteDance's, so every provider hits it. It is **provenance-based, not photorealism-based** — the identical photoreal sheet was BLOCKED from gpt-image-2 and PASSED from Seedream, identity intact (verified 2026-08-05). Use `gen_sheet_seedream.sh`. **Real people are the exception**: don't launder a real face through Seedream — switch renderer (Runway Gen-4 References / Kling / Veo / self-hosted Wan). See `references/character-sheet.md`.
+11. **Photoreal humans in a Seedance reference → build the sheet with SEEDREAM.** Seedance rejects photorealistic faces in `image_urls` (`partner_validation_failed`); the gate is ByteDance's, so every provider hits it. The gate is **unstable session to session** (it has read as provenance-based and as face-based on different days), and it rejects **cartoon faces too**, not just photoreal ones: a Seedream 3D-cartoon sheet was blocked on 2026-08-25. So probe, never assume. Fire one 4s/480p render with the sheet; input rejections happen pre-render and are free. If it bounces, fall back to character-in-TEXT plus humanless location plates. Use `gen_sheet_seedream.sh`. **Real people are the exception**: don't launder a real face through Seedream — switch renderer (Runway Gen-4 References / Kling / Veo / self-hosted Wan). See `references/character-sheet.md`.
+
+12. **Every format has one named tell. Check it before shipping.** Not "it looks AI" but the specific defect: eyes that never break contact, dialogue that never overlaps, motion at constant velocity with no weight, clay that is too clean, chalk drawn faster than speech, brick seams off the grid, in-car light that never moves. `references/ai-tells.md` has all seven with the fix. The QC pass costs twenty minutes a batch and is the step everyone skips, because the ad already looks finished.
+
+13. **Captions are mandatory before delivery, and they come LAST.** No vertical/social cut ships without burned-in captions: most of the feed watches muted. Captions are built by **forced alignment against the FINAL voice track**, so they are the last step, after the VO is locked. Captioning a scratch or draft VO is wasted work, because every word timing moves when the real read lands. Method: word-level timestamps from Whisper (we already have the exact script, so this is alignment, not blind ASR) → write `.ass` with word-by-word karaoke highlight, big, bold, centred, inside the 9:16 safe area → burn with `ffmpeg -vf "ass=captions.ass" -c:a copy`. **Never let the video model render text** (Rule 3): it garbles, and it cannot be timed.
 
 ## Reference files
 - `references/storyboard-anatomy.md` — sheet spec + the prompt template
-- `references/style-presets.md` — **the style menu (Step 2).** 8 blocks: Premium 3D / Claymation / UGC / POV Ad / Origami Paper-Craft / Cinematic Slice-of-Life / Exaggerated 3D Explainer / POV Documentary
+- `references/ai-tells.md` — **the QC layer.** The one named giveaway that kills each format (eyes that never break, dialogue that never overlaps, motion with no weight, clay that is too clean) and the cheap fix for each. Run it before anything goes live.
+- `references/style-presets.md` — **the style menu (Step 2).** 13 blocks: Premium 3D / Claymation / UGC / POV Ad / Origami Paper-Craft / Cinematic Slice-of-Life / Exaggerated 3D Explainer / POV Documentary / 2D Cel Body-World / Chalkboard / Brick-Built Toy / In-Car / Two-Hander Podcast
 - `references/scriptcraft.md` — **how to write the thing before you render it.** The 6 laws, the banned AI tells, the per-beat formula, and what changes when the script is an ad. Read before writing any narrative script; mandatory for styles 7 and 8
 - `references/explainer-3d.md` — **Style 7:** vertical 3D explainer. Idea filter, character bible + drift table, shot vocabulary, one-pass vs per-shot routes, QC gate
 - `references/pov-doc.md` — **Style 8:** first-person POV documentary. The host fork (synthetic on Seedance vs a real face on Runway/Kling/Veo), voice routes, per-scene issue checklist, fal cost ladder
@@ -84,6 +101,7 @@ Work in a fresh project folder. Each step has a script — run it.
 
 ## Common mistakes
 - Generating a sheet before the script is agreed → drift + rework. Co-write first.
+- Generating the sheet and rendering in the same turn → paying for a board nobody approved. Stop at the sheet, every time.
 - Assuming 16:9/15s → wrong format. Confirm both.
 - Describing the product in words instead of passing its image → wrong product.
 - Hand-rolling the fal/ffmpeg commands on Sonnet → the bundled scripts exist because those commands have sharp edges. Run them.

@@ -163,6 +163,8 @@ and more consistent than N separate image-to-video calls.
 2. **Contact sheet (planning artifact, not a render reference)**: build per `storyboard-anatomy.md` with the Style 7 block from
    `style-presets.md`. 10 panels, 2x5 grid, one beat per panel. The sheet image stays 16:9 for
    legibility; the video aspect is set at render.
+   **STOP. Show the sheet to the user and get an explicit yes before any render, plate or prompt work (SKILL.md Rule 1, Gate B). Script approval is not board approval.**
+
 3. **VO**: `gen_vo.sh vo.txt vo.mp3 <voice> "<bible voice direction>"`. Same voice string every time.
 4. **Seedance prompt**: use the **timed shot list** shape from `seedance-conversion.md`.
    Consecutive non-overlapping ranges, and every range ends with "On screen at the end of this

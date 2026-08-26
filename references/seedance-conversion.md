@@ -21,8 +21,10 @@ ByteDance's own ModelArk names it `InputImageSensitiveContentDetected.PrivacyInf
 > proportions, unmistakably animated) was BLOCKED with `partner_validation_failed`. A humanless
 > location plate from the same generator, same session, same script PASSED and rendered clean with
 > the character supplied in TEXT only. Read the gate as: **any rendered human FACE in `image_urls`
-> is blocked, photoreal or cartoon.** Flat/drawn 2D may still pass; do not assume, probe it at
-> 4s/480p. Note `render_seedance.sh` requires at least one reference, so the humanless plate is not
+> is blocked, photoreal or cartoon.** Flat/drawn 2D does NOT save you either: a bold flat-cel 2D character
+> sheet bounced on 2026-08-25, and an isolation probe that day confirmed the SHEET was the
+> blocker while a photoreal PRODUCT cutout passed clean. The gate is about human characters,
+> not about render style. Products, objects and empty environments pass. Note `render_seedance.sh` requires at least one reference, so the humanless plate is not
 > optional, it is what fills the slot.
 >
 > **Working paths for synthetic characters:** (1) describe the character in TEXT (paste the character guide's prompt block) + pass only humanless refs (set/product) — a 2.5 single pass holds one character self-consistent for the whole take; pin `seed` + reuse the identical description block for cross-render consistency. (2) Illustrated/stylized sheets still pass and give a weaker but real lock. (3) For hard photoreal face locks, switch renderer (Runway Gen-4 References / Kling / Veo / Wan). Re-probe the gate cheaply (4s, 480p) before assuming either state.
