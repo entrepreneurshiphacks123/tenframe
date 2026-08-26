@@ -75,7 +75,7 @@ Work in a fresh project folder. Each step has a script — run it.
 ## Scripts (`scripts/`)
 | Script | Does |
 |---|---|
-| `gen_sheet_seedream.sh` | **DEFAULT sheet generator** — ByteDance Seedream 5 (text-to-image, or v5 edit with up to 10 refs). Output clears Seedance's likeness gate |
+| `gen_sheet_seedream.sh` | **DEFAULT sheet generator** — ByteDance Seedream 5 (text-to-image, or v5 edit with up to 10 refs). Best odds against Seedance's likeness gate; probe, don't assume |
 | `gen_sheet.sh` | Legacy fallback via gpt-image-2. **Never for photoreal humans headed to Seedance** — see Rule 11 |
 | `gen_vo.sh` | Voiceover via OpenAI TTS |
 | `render_seedance.sh` | fal Seedance 2.5 reference-to-video (4-30s single pass; image/video/audio refs routed by extension; `TENFRAME_TIER=fast` = 2.0 cheap-test tier) |

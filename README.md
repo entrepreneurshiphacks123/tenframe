@@ -39,7 +39,7 @@ Each step is in `SKILL.md`. The scripts:
 
 | Script | Does |
 |---|---|
-| `scripts/gen_sheet_seedream.sh` | **Default** storyboard contact sheet (Seedream 5; pass your real product photo as a reference). Its output clears Seedance's likeness gate |
+| `scripts/gen_sheet_seedream.sh` | **Default** storyboard contact sheet (Seedream 5; pass your real product photo as a reference). Best odds against Seedance's likeness gate, but probe it, see `references/seedance-conversion.md` |
 | `scripts/gen_sheet.sh` | Legacy fallback (gpt-image-2). Never for photoreal humans headed to Seedance |
 | `scripts/gen_vo.sh` | Voiceover (OpenAI TTS) |
 | `scripts/render_seedance.sh` | Seedance 2.5 reference-to-video on fal (4-30s single pass; image/video/audio refs routed by extension; payload-safe) |
