@@ -147,5 +147,19 @@ overlapping conversational energy, shallow depth of field, muted contemporary co
 ```
 *Notes:* For products that need explaining, because a skeptic can ask the question the customer is already asking. **The tell is politeness**: real conversation overlaps constantly, generated dialogue waits its turn every single time. Both voices also tend to sit at identical mic distance in identical room tone. Write overlap in deliberately, and vary the two mic perspectives. Negatives: `no perfectly alternating dialogue, no identical room tone on both voices, no symmetrical framing`.
 
+## 14. Vox-Style Motion Explainer
+*User says: vox style / motion graphics / explainer video / kinetic typography / editorial animation / infographic ad / "explain this like a documentary". Pairs with its own pipeline: read `references/vox-explainer.md` (brief, board, 3-variant probe, on-screen-text trap) before boarding.*
+```
+Flat editorial motion-graphics documentary explainer, bold vector shapes with hard edges and
+no gradients, thick condensed sans-serif kinetic typography as a primary design element,
+paper-cut and collage textures with visible torn edges, subtle halftone and newsprint grain,
+animated graphic devices (arrows, circles, underlines, highlight strokes, stamps, brackets),
+cut-out photographic elements sitting on flat colour blocks, generous negative space,
+restrained 3 to 4 colour palette with one hot accent, simple data visualisation drawn in the
+same flat language as everything else, hard cuts and whip-pan slides, confident editorial
+layout.
+```
+*Notes:* Any aspect. Use when the ad needs an ARGUMENT rather than a mood: a comparison, a mechanism, a number that reframes the category, a myth correction. Rarely has human characters, so the likeness gate usually does not apply. **Its one real trap is on-screen text**: the style is made of typography and the video model cannot spell, so the board may show placeholder type but the render must be told `no on-screen text` and every word added in post (Rule 3). Negatives to append every time: `no 3D, no CGI, no photorealism, no cinematic depth of field, no lens flare, no live action footage, no heavy gradients, no soft shadows, no stock-photo composition`. Board with `gen_sheet.sh` (gpt-image-2), which holds flat layouts and legible type better than Seedream.
+
 ## Custom
-Outside these 13: get a 1–2 sentence description, rewrite it into a block in this format, confirm before building. Never use copyrighted studio/franchise names.
+Outside these 14: get a 1–2 sentence description, rewrite it into a block in this format, confirm before building. Never use copyrighted studio/franchise names.

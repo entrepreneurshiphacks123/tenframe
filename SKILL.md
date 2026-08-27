@@ -27,7 +27,7 @@ Work in a fresh project folder. Each step has a script — run it.
 
 0. **(Recurring character) Build/load a character sheet FIRST.** If the video features a person who must look consistent (a founder, the user, a spokesperson), lock their likeness before storyboarding — see `references/character-sheet.md` and `scripts/character_sheet/`. If they already have a canonical sheet (kept under `assets/characters/<name>/`, local-only), just load and pass it as the reference image. This is the upstream fix for "the face keeps changing."
 1. **Creative direction (co-write FIRST).** Get the *story* before any pixels (Rule 1). Confirm **aspect ratio + duration** (Rule 2). Present the beat arc as a draft, get approval.
-2. **Pick the STYLE — ASK, never assume.** Present the styles from `references/style-presets.md` as a numbered list with their one-line "user says" triggers, plus "14. Something else (describe it)". Ask which one, and wait for an answer before building anything. If the user already named a look ("make it claymation", "a POV history vlog"), map it to the numbered style, state which one you matched, and confirm. Styles **6, 7, and 8 each pair with their own pipeline file** — read it before boarding:
+2. **Pick the STYLE — ASK, never assume.** Present the styles from `references/style-presets.md` as a numbered list with their one-line "user says" triggers, plus "15. Something else (describe it)". Ask which one, and wait for an answer before building anything. If the user already named a look ("make it claymation", "a POV history vlog"), map it to the numbered style, state which one you matched, and confirm. Styles **6, 7, 8 and 14 each pair with their own pipeline file** — read it before boarding:
 
    | # | Style | Also read |
    |---|---|---|
@@ -44,6 +44,7 @@ Work in a fresh project folder. Each step has a script — run it.
    | 11 | Brick-Built Toy Animation | none |
    | 12 | In-Car Confessional | none |
    | 13 | Two-Hander Podcast | none |
+   | 14 | Vox-Style Motion Explainer | `references/vox-explainer.md` |
 
 3. **Build the sheet prompt** — fill `references/storyboard-anatomy.md` with a style block from `references/style-presets.md`.
 4. **Generate the sheet, then STOP and get approval (Gate B, Rule 1).** Show the user the sheet and wait for a yes before step 5. — **`scripts/gen_sheet_seedream.sh <prompt.txt> <sheet.png> [w] [h] [ref1 ref2 ...]` is the DEFAULT for every sheet** (Seedream; passing refs switches it to the v5 edit endpoint, up to 10). Pass the real product image as a reference (Rule 4). `scripts/gen_sheet.sh` (gpt-image-2) is legacy fallback only, and never for photoreal humans headed to Seedance (Rule 11).
@@ -80,7 +81,7 @@ Work in a fresh project folder. Each step has a script — run it.
 ## Reference files
 - `references/storyboard-anatomy.md` — sheet spec + the prompt template
 - `references/ai-tells.md` — **the QC layer.** The one named giveaway that kills each format (eyes that never break, dialogue that never overlaps, motion with no weight, clay that is too clean) and the cheap fix for each. Run it before anything goes live.
-- `references/style-presets.md` — **the style menu (Step 2).** 13 blocks: Premium 3D / Claymation / UGC / POV Ad / Origami Paper-Craft / Cinematic Slice-of-Life / Exaggerated 3D Explainer / POV Documentary / 2D Cel Body-World / Chalkboard / Brick-Built Toy / In-Car / Two-Hander Podcast
+- `references/style-presets.md` — **the style menu (Step 2).** 14 blocks: Premium 3D / Claymation / UGC / POV Ad / Origami Paper-Craft / Cinematic Slice-of-Life / Exaggerated 3D Explainer / POV Documentary / 2D Cel Body-World / Chalkboard / Brick-Built Toy / In-Car / Two-Hander Podcast / Vox-Style Motion Explainer
 - `references/scriptcraft.md` — **how to write the thing before you render it.** The 6 laws, the banned AI tells, the per-beat formula, and what changes when the script is an ad. Read before writing any narrative script; mandatory for styles 7 and 8
 - `references/explainer-3d.md` — **Style 7:** vertical 3D explainer. Idea filter, character bible + drift table, shot vocabulary, one-pass vs per-shot routes, QC gate
 - `references/pov-doc.md` — **Style 8:** first-person POV documentary. The host fork (synthetic on Seedance vs a real face on Runway/Kling/Veo), voice routes, per-scene issue checklist, fal cost ladder
