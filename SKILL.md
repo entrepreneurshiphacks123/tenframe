@@ -63,6 +63,10 @@ Work in a fresh project folder. Each step has a script — run it.
    - **Gate B, the storyboard.** After the sheet renders, **PUT IT IN FRONT OF THE USER AND WAIT.** Reading the file into your own context is not showing it, that only shows you. Open it (`open` on macOS, `xdg-open` on Linux, `start` on Windows) or send it as a file, then stop. Do not write the Seedance prompt, do not fire a render, do not generate plates. The sheet costs cents and the render costs dollars, so the board is the last cheap place to catch a wrong character, a wrong product, a dead beat or a crossed axis.
 
    The violation, by name: generating the sheet and firing the render in the same turn because the script was already approved. Script approval is not board approval. It happened on the TinyShield explainer, 2026-08-25, and the render fired on a board the user had never seen.
+
+   **A cleared blocker is not an approval.** If you asked a question to unblock yourself ("what is the promo code?", "which aspect ratio?") and the user answers it, they answered that question. They did not approve the work. Approval is the user saying yes to the specific artifact in front of them. Nothing else counts, and their continuing to give you direction is not it either.
+
+   **These gates are about APPROVAL, not about cost.** A free render does not lower the bar, it removes the only thing that was accidentally enforcing it. Style 14 renders for nothing on `capture_html.sh`, and on 2026-08-27 that is exactly how a full 30-second spot got built and scored with no approved copy and no board at all. When the render is free, the gate is the ONLY thing left. Hold it harder, not looser.
 2. **Confirm STYLE + FORMAT before generating — style number, aspect ratio, duration.** Default paid-social is **9:16 vertical**, not 16:9. Never assume. Seedance 2.5 renders up to **30s in a single pass** (structure a 30s arc across two sheets in one prompt, e.g. pain → payoff); beyond 30s = multiple clips via `assemble.sh`. The 2.0 cheap-test tier still caps at 15s.
 3. **On-screen text → post overlay, never the model.** AI video/image garble logos, ingredient lists, claims ("NAC"→"NNA"). If text must be exact, add it in post; the VO can carry it. If the user dislikes overlays, leave the model's footage as-is rather than forcing text.
 4. **Never let the model invent the product/person.** If a real product or founder image exists, pass it as a **reference image** (`gen_sheet.sh` and `render_seedance.sh` both take reference images). The image guarantees fidelity — the words don't. Keep text descriptions short. For a **recurring person**, the strongest reference is a **character sheet** (Step 0 / `references/character-sheet.md`) — real face, every angle + expression, pupils leveled — not a single still.
@@ -77,6 +81,13 @@ Work in a fresh project folder. Each step has a script — run it.
 12. **Every format has one named tell. Check it before shipping.** Not "it looks AI" but the specific defect: eyes that never break contact, dialogue that never overlaps, motion at constant velocity with no weight, clay that is too clean, chalk drawn faster than speech, brick seams off the grid, in-car light that never moves. `references/ai-tells.md` has all seven with the fix. The QC pass costs twenty minutes a batch and is the step everyone skips, because the ad already looks finished.
 
 13. **Captions are mandatory before delivery, and they come LAST.** No vertical/social cut ships without burned-in captions: most of the feed watches muted. Captions are built by **forced alignment against the FINAL voice track**, so they are the last step, after the VO is locked. Captioning a scratch or draft VO is wasted work, because every word timing moves when the real read lands. Method: word-level timestamps from Whisper (we already have the exact script, so this is alignment, not blind ASR) → write `.ass` with word-by-word karaoke highlight, big, bold, centred, inside the 9:16 safe area → burn with `ffmpeg -vf "ass=captions.ass" -c:a copy`. **Never let the video model render text** (Rule 3): it garbles, and it cannot be timed.
+
+   **EXCEPTION: Style 14 (Vox) ships WITHOUT burned-in captions.** Steven's call, 2026-08-28. That format bakes its copy into the poster stills, so the on-screen words are already there, already sized, already part of the design. Adding a caption band under them double-prints the message and fights a layout that was composed full-frame. The muted-feed argument is already satisfied by the posters. Do not offer captions on a Vox cut, and do not reserve a caption band when composing its posters.
+
+14. **End-frame conditioning beats a camera move — and it moves your VO timing.** Panning a camera over a finished poster is a slideshow. Passing that poster as the **end frame** (`render_i2v_kling.sh` / `render_i2v_endframe.sh`) makes the model ASSEMBLE it: elements slide in, letters land word by word, ticks stamp down a list, a circle draws itself. That is the technique that made the TinyShield Vox spot read as motion design instead of a deck.
+
+   **The consequence you must plan for: the poster is only fully on screen in the LAST ~1s of its clip.** Everything before it is assembly. So a voiceover written against beat STARTS lands a full beat early, every time. On that build "glutathione" was spoken at 11.98s while the GLUTATHIONE poster arrived at 24s. Generate **one VO file per line**, place each so it FINISHES as its poster settles, and verify with `silencedetect` against the real clip boundaries instead of trusting the plan. Also check the script ORDER against the POSTER order: a line about competitors playing over a poster of your own product is a mismatch no re-timing can fix.
+
 
 ## Reference files
 - `references/storyboard-anatomy.md` — sheet spec + the prompt template
@@ -98,6 +109,13 @@ Work in a fresh project folder. Each step has a script — run it.
 | `gen_vo.sh` | Voiceover via OpenAI TTS |
 | `render_seedance.sh` | fal Seedance 2.5 reference-to-video (4-30s single pass; image/video/audio refs routed by extension; `TENFRAME_TIER=fast` = 2.0 cheap-test tier) |
 | `assemble.sh` | Concat clips + fit VO + mix VO over ducked ambient |
+| `render_i2v_kling.sh` | **Kling v2.5 turbo pro i2v with a TAIL FRAME** — animates INTO a designed composition. Accepts faces where ByteDance rejects them. Duration is "5" or "10" ONLY; native 1080x1920 |
+| `render_i2v_endframe.sh` | Same end-frame technique on Seedance, when you need a duration Kling cannot give you |
+| `capture_html.sh` | Frame-perfect CDP capture of an HTML animatic (crisp type, free re-renders) |
+| `gen_music.sh` | Instrumental bed via fal ACE-Step. Keep it instrumental: vocals fight the VO |
+| `gen_captions.sh` | Forced-alignment captions from the FINAL VO (Rule 13) |
+| `motion_onsets.py` | Frame-difference peaks — the only moments an SFX hit can land on. Few onsets = continuous motion = do not build an SFX bed |
+| `duck_music.py` | Ducks a music bed under the VO. Use instead of `sidechaincompress`, which hangs on this material |
 | `character_sheet/` | **Step 0 toolkit** — `setup.sh`, `extract_frames.sh`, `retouch.sh` (+ `prompts/`), `gen_fullbody.sh`, `cutout_level.py` (pupil leveling), `cutout_body.py`, `compose.py`. Builds a character sheet from a capture video. |
 
 ## Common mistakes
@@ -105,6 +123,8 @@ Work in a fresh project folder. Each step has a script — run it.
 - Generating the sheet and rendering in the same turn → paying for a board nobody approved. Stop at the sheet, every time.
 - Assuming 16:9/15s → wrong format. Confirm both.
 - Describing the product in words instead of passing its image → wrong product.
+- Timing the VO to when each beat BEGINS, on a cut built from end frames → every line lands a beat early (Rule 14).
+- Building an SFX bed by repeating one sample at a regular interval → it comb-filters into an audible pitched tone. Measure peak/median on the bed; under ~30x is noise, hundreds means you made a note.
 - Hand-rolling the fal/ffmpeg commands on Sonnet → the bundled scripts exist because those commands have sharp edges. Run them.
 
 ## Editing & QC: Diffusion Studio (added 2026-08-12)

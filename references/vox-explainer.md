@@ -23,7 +23,7 @@ something before they will buy.
 | Storyboard generated WITHOUT the product photo | Product cutout passed as a reference | This is a real disagreement. See below |
 | 3 video variants fired in parallel at full res | Variants at 480p, winner re-fired at 720p | Three full-res renders to learn one thing is 3x the money for the same answer. Rule 10 |
 | Storyboard 9:16, video 16:9 | Board 16:9 landscape, video aspect chosen at brief time | Tenframe Rule 5. The board is a reference sheet you read, not a frame |
-| Seedance renders the finished spot | **HTML/CSS/JS renders the finished spot**, Seedance only for optional photoreal b-roll | The single biggest change. No video model can spell, and this style is made of type. See below |
+| Seedance renders the finished spot | **Posters carry the type, Kling animates INTO them as end frames** | The single biggest change. No video model can spell, so nothing is asked to. See below |
 
 ### The product-photo disagreement
 
@@ -48,30 +48,104 @@ in the style described above, keeping its exact silhouette, proportions and labe
 If the product only appears as an end-card, generate the board without it and composite the real
 cutout in post. That is cleaner than either option.
 
-## The engine: HTML, not a video model
+## The engine: posters first, then end-frame conditioning
 
 **No video model can spell.** Not Seedance, not Veo, not Wan, not Kling. They warp letters into
-squiggles, and switching models does not fix it, because it is not a model-quality problem. Wan's
-advantage is that it has no likeness gate, not that it renders type.
+squiggles, and switching models does not fix it, because it is not a model-quality problem.
 
-This style is MADE of typography. So the graphics core is built natively in **HTML/CSS/JS and
-captured frame-perfect** with `scripts/capture_html.sh`. That gives you real kinetic typography:
-text that scales, slides, gets underlined, counters that count, logos that stay sharp, all in your
-brand font, spelled correctly, at whatever resolution you ask for. It costs nothing to render and
-nothing to re-render when a word changes.
+The answer is not to abandon the video model. It is to **stop asking it to write.** Render each
+beat as a finished still POSTER with `gen_sheet.sh` (gpt-image-2 spells correctly in a static
+image), copy baked in, collage texture baked in. Then hand that poster to the video model as the
+**end frame** and let it animate INTO the composition it was given.
 
-This is not a workaround. It is how motion graphics actually gets made: you do not ask a renderer
-to bake your type.
+That inverts the usual failure. A camera move over a finished poster is a slideshow, which is
+exactly the note this build got and deserved. But conditioning on the END frame makes the model
+assemble the picture: paper slides in, scraps drop, letters land word by word, the tick stamps
+down the checklist row by row, the red circle draws itself around the answer. The motion is real,
+the type is perfect, and nothing was asked to spell.
 
 | Layer | Built with | Why |
 |---|---|---|
-| Typography, counters, UI, logos, arrows, charts | **HTML/CSS/JS** + `capture_html.sh` | The only way to get crisp, correctly spelled, brand-font type |
-| Flat graphic shapes, transitions, colour blocking | **HTML/CSS/JS** | Same file, and CSS does hard cuts and whip-pans natively |
-| Optional photoreal b-roll beat (a hook, a hand, a real face) | Seedance via `render_seedance.sh` | The one thing HTML cannot do. Composite it around the graphics core |
-| Static illustration or texture plates | `gen_sheet.sh` (gpt-image-2) | Drop in as `<img>` layers |
+| Each beat's finished composition, all copy, collage texture | **Poster still**, `gen_sheet.sh` (gpt-image-2) | It spells, and it holds a flat collage layout |
+| The motion between beats | **Kling v2.5 turbo pro**, poster as `tail_image_url` | Assembles into the poster instead of panning across it |
+| Optional photoreal b-roll | `render_seedance.sh` | The one thing stills cannot do |
 
-**Never run finished graphics back through a video model to "enhance" them.** It destroys the
-sharpness that makes them read as premium. Verified on the Voiceloop kinetic ad, 2026-07-18.
+**The collage DNA must live IN the poster.** Thin plates plus DOM overlays read as a slideshow no
+matter what you do downstream. Torn edges, tape, paper grain, sticker shadows, cut-out letterforms:
+all of it belongs in the generated still.
+
+### Model routing at the gate
+
+ByteDance rejects any drawn or rendered human character sheet as a likeness input: photoreal, 3D
+cartoon and flat 2D cel all bounce. Products, objects and empty environments pass. **Kling accepts
+faces where ByteDance rejects them**, which makes it the default for any board with a person in it.
+
+Kling specifics that are easy to get wrong:
+- `tail_image_url`, not `end_image_url`
+- duration accepts **only "5" or "10"**, as strings
+- no resolution parameter; it returns native 1080x1920
+- `cfg_scale: 0.5` keeps the assembly readable without freezing the frame
+
+### Tell it the ORDER
+
+Left alone the model drops every element in at once, which reads as a dissolve. Number the events
+and forbid simultaneity:
+
+```
+ORDER OF EVENTS, strictly in this sequence, one after another, never simultaneously:
+1. FIRST the sheet of lined notebook paper slides in from the left and settles flat.
+2. THEN torn coloured paper scraps drop in around it one at a time.
+3. THEN the photograph drops in from above and two strips of tape press down over its corners.
+4. THEN the cut-out headline letters land word by word: "SHE" first, then "TOUCHES", then "EVERYTHING".
+5. LAST the product bottle slides in from the lower right and settles into place.
+PRODUCT: the bottle must keep its exact real-world proportions, a SHORT, SQUAT dropper bottle.
+```
+
+The PRODUCT line is not optional. Without an explicit proportion lock the model stretches the
+bottle tall and thin, and the anti-stretch negatives in `render_i2v_kling.sh` only catch part of it.
+
+## THE SYNC LAW: time the voiceover to beat ENDS
+
+This is the one that cost a full re-cut, so it gets its own heading.
+
+**When a poster is the END frame, it is only fully on screen for the last second of its clip.**
+Everything before that is assembly. So a voiceover written and placed against beat STARTS lands a
+whole beat early, every time. On the TinyShield build the word "glutathione" was spoken at 11.98s
+while the GLUTATHIONE poster did not appear until 24s. Thirteen seconds of drift that reads,
+correctly, as "the VO is not synced."
+
+Place each line so it **finishes as its poster settles.** Voice leads, picture confirms. Then
+verify with `silencedetect` against the clip boundaries rather than trusting the plan:
+
+```bash
+ffmpeg -i vo.wav -af "silencedetect=n=-40dB:d=0.5" -f null - 2>&1 | grep silence_
+```
+
+Two corollaries:
+
+- **Write one audio file per line, not one continuous read.** Per-line files let you place each
+  one independently with `adelay`. A single take can only be shifted as a block, which is what
+  produced the drift in the first place.
+- **The script order must match the POSTER order, not the argument you would write on paper.**
+  Check every line against what is actually on that frame. A line about competitors playing over
+  a poster of YOUR product is a mismatch no re-timing can fix, and viewers spot it instantly.
+
+### Voiceover density
+
+**Write it dense and fast.** Vox pacing is information-per-second, not a measured read. The first
+TinyShield pass came back "more detailed and quicker" (client note, 2026-08-28): five short lines
+over 31 seconds left the piece feeling thin against visuals that were doing a lot of work. Fill
+the beat. More clauses, more specifics, more forward push, and let the picture keep up.
+
+Two constraints that push back, and how to hold both:
+- Kling clips are 5s or 10s only, so a beat's line has a hard ceiling. Put the long copy on the
+  10s beat and keep 5s beats to a single tight sentence.
+- Spelled abbreviations are expensive. "N. A. C." reads about three times longer than "NAC"
+  looks on the page. Budget for it when you count words.
+
+Direct the read on `gen_vo.sh` rather than hoping: *"Bright, intelligent, curious explainer voice.
+Energetic and quick, like a smart science journalist who genuinely finds this interesting. Crisp
+consonants. Lift on the surprising word. Never salesy, never soothing."*
 
 ## Pipeline
 
@@ -96,30 +170,57 @@ claim is just typography moving around.
 Write the exact copy here, at brief time. In this style the words ARE the visual, so approving a
 board without approving the words approves nothing.
 
-**Step 4: Board.** `storyboard-anatomy.md` with the Style 14 block, `gen_sheet.sh` (gpt-image-2
-holds flat layouts and legible type better than Seedream). The board is a LAYOUT reference: expect
-its type to be garbled, because you are reading composition, not copy. **Then STOP and show it
-(Rule 1, Gate B).**
+**Step 4: Posters.** One finished still per beat via `gen_sheet.sh`, copy and collage baked in.
+Plus a blank ground plate (`b0`) as the START frame for beat 1. **Then STOP, `open` the contact
+sheet, and show it (Rule 1, Gate B).** Free renders do not lower the approval bar.
 
-**Step 5: Build the animatic.** One HTML file per aspect ratio, sharing an identical timeline and
-JS, differing only in CSS layout (9:16 stacks vertically, 16:9 splits type-left / visual-right).
-Satisfy the four-point contract at the top of `capture_html.sh`: pure `render(t)`, `window.seek`,
-`window.LOOP`, no per-frame randomness, and scrub CSS animations inside seek.
+**Step 5: Style bake-off.** Before committing, render 3 to 5 competing treatments of ONE beat and
+put them side by side. Cheap, and it settles the look in a single round instead of five.
 
-Native polish that reads as motion design and costs nothing: drifting aurora blobs (blurred radial
-gradients, `mix-blend-mode:screen`), a seeded particle canvas, SVG `feTurbulence` grain, a radial
-vignette, bloom on accent words, blur-in on beat enter.
+**Step 6: Motion.** `render_i2v_kling.sh <prompt> <out> <start.png> <end.png> <5|10>`, chaining so
+each beat's poster is the next clip's start frame. Ordered-events block in every prompt.
 
-**Step 6: Capture.** `scripts/capture_html.sh animatic.html out.mp4 1080x1920 30`. Free,
-deterministic, re-runnable after any copy change.
+**Step 7: Voiceover.** One `gen_vo.sh` call per line. Then place per the SYNC LAW above.
 
-**Step 7: Audio.** `gen_music.sh` for a bed, or build one procedurally. Apply the crescendo as a
-GLOBAL envelope across the whole mix rather than ramping one element, and verify it by RMS per
-segment, not by looking at a waveform: smooth pad swells do not spike, and one sharp SFX will
-dominate a peak view and mislead you.
+**Step 8: Music and mix.** See the audio section below.
 
-**Step 8: Captions and delivery.** Rule 13. Note that in this style much of the copy is already
-burned into the animation, so captions are for the VO only. Do not double up.
+**Step 9: Delivery. NO CAPTIONS.** Style 14 is the standing exception to Rule 13. The copy is
+already in the posters, full-frame and designed. A caption band double-prints it and fights the
+layout. Steven's call, 2026-08-28. Do not reserve a caption band when composing the posters either.
+
+## Audio for stop-motion collage
+
+**Do not scatter punctual SFX over continuous motion.** This footage never stops moving, so there
+are no discrete impacts to hit. Thirty-six placed cues over 31 seconds sounded, accurately, like
+random noise. Measure first:
+
+```bash
+# frame-difference peaks = the only places a hit has something to land on
+python3 scripts/motion_onsets.py cut.mp4        # prints only the moments a hit can land on
+```
+
+On the TinyShield cut that returned **7 real onsets in 31.5 seconds**, all of them page
+transitions. Place hits there and nowhere else.
+
+**Never build a texture bed by repeating one sample at a regular interval.** Laying a 0.3s
+`paper.wav` down every ~0.11s comb-filters into an audible pitched tone. Measured: a **1307 Hz
+peak sitting 72.7x above the noise floor**, which the client heard as "a weird guitar string every
+few seconds." Band-shaped noise with a slow random envelope measured 4.8x on the same test and is
+the correct way to build a rustle. Check any bed you build:
+
+```python
+X = np.abs(np.fft.rfft(seg * np.hanning(len(seg))))
+print(X.max() / np.median(X))   # under ~30 = noise. Hundreds = you have made a note.
+```
+
+And having done all that: on the delivered cut the client asked for the SFX track to be dropped
+entirely in favour of music. **Try the mix with music alone before building an SFX bed at all.**
+
+**Duck the music with `scripts/duck_music.py`, not `sidechaincompress`,** which hung on this material. Envelope
+follower on the VO, 80ms attack, 450ms release, -20dB under voice and -10dB in the gaps. Verify
+the gaps are not silent by measuring RMS in them.
+
+Target **-15 LUFS** for Meta.
 
 ## When you DO need a video model here
 
@@ -138,9 +239,12 @@ Rules when you do:
 - [ ] The brief states ONE marketing truth, in one sentence
 - [ ] Palette matches the brand hex codes, not a generic flat palette
 - [ ] Product silhouette and label are the real ones
-- [ ] Every word on screen came from the HTML layer, not from a video model
-- [ ] Copy proofread in the animatic, not in the board
+- [ ] Every word on screen came from a poster still, not from a video model
+- [ ] Each VO line FINISHES as its poster settles, verified with silencedetect (SYNC LAW)
+- [ ] Script order matches POSTER order; every line describes what is on that frame
+- [ ] Any texture bed measured under ~30x peak/median (no comb tone)
+- [ ] Copy proofread on the posters, not on the board
 - [ ] Every scene earns its seconds against the argument
 - [ ] Tell #3 checked: motion accelerates and settles, nothing at constant velocity
       (`ai-tells.md`)
-- [ ] Captions aligned against the final VO
+- [ ] NO burned-in captions (Style 14 exception to Rule 13) and no reserved caption band
