@@ -28,7 +28,29 @@ Work in a fresh project folder. Each step has a script — run it.
 0. **(Recurring character) Build/load a character sheet FIRST.** If the video features a person who must look consistent (a founder, the user, a spokesperson), lock their likeness before storyboarding — see `references/character-sheet.md` and `scripts/character_sheet/`. If they already have a canonical sheet (kept under `assets/characters/<name>/`, local-only), just load and pass it as the reference image. This is the upstream fix for "the face keeps changing."
 1. **Creative direction (co-write FIRST).** Get the *story* before any pixels (Rule 1). Confirm **aspect ratio + duration** (Rule 2). Present the beat arc as a draft, get approval.
    If you already have a 15-second script, it is a ready VO and beat arc for the sheet.
-2. **Pick the STYLE — ASK, never assume.** Present the styles from `references/style-presets.md` as a numbered list with their one-line "user says" triggers, plus "17. Something else (describe it)". If the user asks what this skill can do, show them this list. Ask which one, and wait for an answer before building anything. If the user already named a look ("make it claymation", "a POV history vlog"), map it to the numbered style, state which one you matched, and confirm. Styles **6, 7, 8, 14, 15 and 16 each pair with their own pipeline file** — read it before boarding:
+2. **RECOMMEND the style. Never make the user pick from a list or remember a number.** Read what they want to say, then come back with one pick and up to two backups:
+   - Call each by its plain name ("paper cards on a desk", "claymation"), never "style 16". Numbers are for you to find files.
+   - One sentence on why it fits this message and this audience, plus rough cost (code-drawn is free).
+   - Show it: open or send a sample picture of the pick if one exists.
+   - End with "Want me to go with [pick]?" and wait for the yes before building.
+   If they already named a look ("make it claymation"), use it and say so. If they ask to see everything, show the names with one plain line each.
+
+   | What the video has to do | Recommend | Backup |
+   |---|---|---|
+   | Answer questions, compare, show numbers, prices, dates or reviews | Code-drawn film (16) | Paper collage explainer (14) |
+   | Win trust in a real person or founder | Film the real person. Then In-car (12) script | Code-drawn film (16) with their real photo |
+   | Show how something works inside the body or a machine | Inside-the-body cartoon (9) | Giant 3D explainer (7) |
+   | Make a point or bust a myth | Paper collage explainer (14) | Chalkboard (10) |
+   | Show a feeling or a frustrating problem | Stickman (15) | Claymation (2) |
+   | Show the product in a daily routine | Slice of life (6) | Through your own eyes (4) |
+   | Look like a customer filmed it | Phone-shot ad (3), never as a fake review | In-car (12) |
+   | Tell a warm family story | Claymation (2) | Premium 3D (1) or Origami (5) |
+   | Be playful and stop the scroll | Toy bricks (11) | Claymation (2) |
+   | Debate or explain through talking | Two-person podcast (13) | In-car (12) |
+   | Tell a history story | Time-travel vlog (8) | Code-drawn film (16) timeline |
+
+   Don't recommend the same style as their last video unless it won.
+   Styles **6, 7, 8, 14, 15 and 16 each pair with their own pipeline file** — read it before boarding:
 
    | # | Style | Also read |
    |---|---|---|
@@ -71,7 +93,7 @@ Work in a fresh project folder. Each step has a script — run it.
    **A cleared blocker is not an approval.** If you asked a question to unblock yourself ("what is the promo code?", "which aspect ratio?") and the user answers it, they answered that question. They did not approve the work. Approval is the user saying yes to the specific artifact in front of them. Nothing else counts, and their continuing to give you direction is not it either.
 
    **These gates are about APPROVAL, not about cost.** A free render does not lower the bar, it removes the only thing that was accidentally enforcing it. Style 14 renders for nothing on `capture_html.sh`, and on 2026-08-27 that is exactly how a full 30-second spot got built and scored with no approved copy and no board at all. When the render is free, the gate is the ONLY thing left. Hold it harder, not looser.
-2. **Confirm STYLE + FORMAT before generating — style number, aspect ratio, duration.** Default paid-social is **9:16 vertical**, not 16:9. Never assume. Seedance 2.5 renders up to **30s in a single pass** (structure a 30s arc across two sheets in one prompt, e.g. pain → payoff); beyond 30s = multiple clips via `assemble.sh`. The 2.0 cheap-test tier still caps at 15s.
+2. **Confirm STYLE + FORMAT before generating — the style by name, aspect ratio, duration.** Default paid-social is **9:16 vertical**, not 16:9. Never assume. Seedance 2.5 renders up to **30s in a single pass** (structure a 30s arc across two sheets in one prompt, e.g. pain → payoff); beyond 30s = multiple clips via `assemble.sh`. The 2.0 cheap-test tier still caps at 15s.
 3. **On-screen text → post overlay, never the model.** AI video/image garble logos, ingredient lists, claims ("NAC"→"NNA"). If text must be exact, add it in post; the VO can carry it. If the user dislikes overlays, leave the model's footage as-is rather than forcing text.
 4. **Never let the model invent the product/person.** If a real product or founder image exists, pass it as a **reference image** (`gen_sheet.sh` and `render_seedance.sh` both take reference images). The image guarantees fidelity — the words don't. Keep text descriptions short. For a **recurring person**, the strongest reference is a **character sheet** (Step 0 / `references/character-sheet.md`) — real face, every angle + expression, pupils leveled — not a single still.
 5. **Each sheet = 15s / 10 frames / 1.5s / 2×5 grid.** That's one unit. The storyboard image can stay 16:9 (readable grid); the *video* aspect is set on the render.

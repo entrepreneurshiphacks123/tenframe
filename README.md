@@ -5,12 +5,12 @@
 It exists because "ask an AI video model for 10 shots" drifts badly. A single contact sheet used as a reference is the consistency anchor. Tenframe enforces the workflow that actually ships: **script first → storyboard → video → audio**.
 
 ## What you get
-- A reusable skill (`SKILL.md`) that co-writes the script with you, asks which of **16 visual styles** you want, builds the storyboard, and runs the pipeline.
+- A reusable skill (`SKILL.md`) that co-writes the script with you, recommends the best of **16 visual styles** for what you want to say, builds the storyboard, and runs the pipeline.
 - Battle-tested scripts (`scripts/`) for the fiddly parts — fal rendering, voiceover, and ffmpeg assembly — so it's reliable even on smaller models.
 - Reference guides for the storyboard spec, the style menu, scriptcraft, and the Seedance 2.5 prompt grammar.
 
 ## The 16 styles
-Tenframe asks which look you want before it builds anything. Six of them carry their own pipeline file, and every one of them has a named AI tell to check before shipping (`references/ai-tells.md`).
+You never have to pick from this list. Say what the video is about and Tenframe recommends a look by name, says why, and waits for your yes. Six of them carry their own pipeline file, and every one of them has a named AI tell to check before shipping (`references/ai-tells.md`).
 
 | # | Style | Format |
 |---|---|---|
@@ -38,7 +38,7 @@ Tenframe asks which look you want before it builds anything. Six of them carry t
    ln -s "$(pwd)/tenframe" ~/.claude/skills/tenframe   # Claude Code
    ```
 2. **Keys** — export `FAL_API_KEY` (video) and `OPENAI_API_KEY` (storyboard image + VO). See [SETUP.md](SETUP.md).
-3. **Use it** — in Claude, say *"storyboard a 30s video ad for &lt;brand&gt;"* (or `/tenframe`). It will co-write the script, ask which style you want, confirm aspect ratio + duration, build the sheet, and run the pipeline.
+3. **Use it** — in Claude, say *"storyboard a 30s video ad for &lt;brand&gt;"* (or `/tenframe`). It will co-write the script, recommend a style and wait for your yes, confirm aspect ratio + duration, build the sheet, and run the pipeline.
 
 ## The pipeline
 `creative direction → style choice → sheet prompt → gen_sheet_seedream.sh → gen_vo.sh → seedance prompt → render_seedance.sh → assemble.sh`
