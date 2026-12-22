@@ -12,7 +12,7 @@ set -euo pipefail
 PROMPT="$1"; OUT="$2"; START="$3"; END="$4"; SECS="${5:-6}"
 mkdir -p "$(dirname "$OUT")"
 RES="${TENFRAME_RES:-n/a}"  # Kling has no resolution param
-MODEL="fal-ai/kling-video/v2.5-turbo/pro/image-to-video"
+MODEL="${KLING_MODEL:-fal-ai/kling-video/v2.5-turbo/pro/image-to-video}"
 BODY="$(mktemp).json"; SUB="$(mktemp).json"
 # payload written by python, never via shell args: base64 of a 2MB image blows past ARG_MAX
 python3 - "$PROMPT" "$START" "$END" "$SECS" "$RES" "$BODY" <<'PY'
@@ -24,17 +24,21 @@ def uri(p):
 # Kling takes tail_image_url (not end_image_url) and only accepts 5 or 10 second durations.
 # It has no resolution parameter. cfg_scale trades prompt adherence against motion freedom;
 # 0.5 keeps the assembly readable without freezing the frame.
+import os
+# Kling O1 names the keyframe fields start_image_url/end_image_url; v2.5 uses image_url/tail_image_url.
+SK = os.environ.get("KLING_START_KEY", "image_url")
+EK = os.environ.get("KLING_END_KEY", "tail_image_url")
 payload = {
     "prompt": open(prompt).read(),
-    "image_url": uri(start),
-    "tail_image_url": uri(end),
+    SK: uri(start),
+    EK: uri(end),
     "duration": "10" if int(float(secs)) >= 8 else "5",
     "cfg_scale": 0.5,
     "negative_prompt": "stretched product, elongated bottle, thin distorted bottle, uneven scaling, squashed proportions, new text, extra lettering, watermark, distorted product label, warped faces, blur, morphing artifacts",
 }
 json.dump(payload, open(out,"w"))
 PY
-echo "submitting (kling v2.5 turbo pro, ${SECS}s, tail-frame locked)..."
+echo "submitting ($MODEL, ${SECS}s, tail-frame locked)..."
 curl -s -X POST "https://queue.fal.run/$MODEL" -H "Authorization: Key $FAL_API_KEY" \
   -H "Content-Type: application/json" --data-binary @"$BODY" > "$SUB"
 # Use the status/response URLs fal RETURNS. Do NOT rebuild them from the model id: fal drops

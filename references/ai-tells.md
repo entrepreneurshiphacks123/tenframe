@@ -20,6 +20,8 @@ step everyone skips, because the ad already looks finished.
 | 5 | Chalkboard explainer | 10 | The line is too perfect and too fast. Real chalk has pressure changes, dust, and a wobble where the wrist turns | Slow the draw to the pace of the voiceover, never faster. Vary the line. Let one letter come out badly and leave it |
 | 6 | Brick-built toy | 11 | The grid. Real bricks lock to it so every seam aligns; generated ones drift half a stud off and the studs catch light too softly | Check alignment before anything else. If the seams line up, most other sins are forgiven |
 | 7 | In-car | 12 | The light does not move, and the background slides past like wallpaper | Either commit to light moving across the face, or park the car. A stationary car beats a moving one with frozen light |
+| 8 | Stickman line animation | 15 | Drift. Line weight thickens, proportions shift, and by clip 3 the figure has quietly grown a face — because every clip was generated with no memory of the last | Repeat the full character lock inside every prompt, never in a global block the prompts refer back to. Then put the first and last frame of every clip side by side before you assemble |
+| 9 | Code-drawn | 16 | It moves like slides. Panels arrive at constant speed and the camera is locked off | Put everything in one 3D space, move the camera through it, and give every object a landing and a shadow |
 
 ## Why #3 matters most here
 

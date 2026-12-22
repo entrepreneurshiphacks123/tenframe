@@ -3,6 +3,8 @@
 ## 1. Prerequisites
 - **ffmpeg** — `brew install ffmpeg` (macOS) or your package manager.
 - **python3** — used by the scripts (standard library only; no pip installs).
+- **Google Chrome and Node 22+** - only for Style 16 (code-drawn) and Style 14. No API key needed for Style 16.
+- **numpy and opencv-python** - only for `cut_gate.py`: `python3 -m pip install numpy opencv-python`.
 - **curl** — preinstalled on macOS/Linux.
 
 ## 2. API keys

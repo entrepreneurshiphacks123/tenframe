@@ -5,7 +5,7 @@ Usage: motion_onsets.py <cut.mp4> [--sensitivity 1.45]
 
 WHY THIS EXISTS: on continuous stop-motion (paper collage, clay, cut-out) there are no discrete
 impacts. Scattering punctual hits across it reads as random noise, which is exactly the note the
-TinyShield Vox cut got with 36 hand-placed cues. This measures frame-difference peaks and returns
+supplement Vox cut got with 36 hand-placed cues. This measures frame-difference peaks and returns
 only the moments a hit can sync to. On that 31.5s cut it found 7, all page transitions.
 
 Lower --sensitivity to catch softer events; raise it to keep only hard cuts.

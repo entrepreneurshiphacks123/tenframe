@@ -36,7 +36,7 @@ you until a client points at it. The source's own adaptation tips concede a prod
 variant is available.
 
 The honest version of their point: a photoreal product cutout WILL drag a flat-graphic board
-toward realism, exactly as it did on the TinyShield 2D build (see `style-presets.md` §9). The fix
+toward realism, exactly as it did on the supplement 2D build (see `style-presets.md` §9). The fix
 is not to drop the reference. It is to state the style first and scope the reference narrowly:
 
 ```
@@ -110,7 +110,7 @@ This is the one that cost a full re-cut, so it gets its own heading.
 
 **When a poster is the END frame, it is only fully on screen for the last second of its clip.**
 Everything before that is assembly. So a voiceover written and placed against beat STARTS lands a
-whole beat early, every time. On the TinyShield build the word "glutathione" was spoken at 11.98s
+whole beat early, every time. On the supplement build the word "glutathione" was spoken at 11.98s
 while the GLUTATHIONE poster did not appear until 24s. Thirteen seconds of drift that reads,
 correctly, as "the VO is not synced."
 
@@ -133,7 +133,7 @@ Two corollaries:
 ### Voiceover density
 
 **Write it dense and fast.** Vox pacing is information-per-second, not a measured read. The first
-TinyShield pass came back "more detailed and quicker" (client note, 2026-08-28): five short lines
+supplement pass came back "more detailed and quicker" (client note, 2026-08-28): five short lines
 over 31 seconds left the piece feeling thin against visuals that were doing a lot of work. Fill
 the beat. More clauses, more specifics, more forward push, and let the picture keep up.
 
@@ -199,7 +199,7 @@ random noise. Measure first:
 python3 scripts/motion_onsets.py cut.mp4        # prints only the moments a hit can land on
 ```
 
-On the TinyShield cut that returned **7 real onsets in 31.5 seconds**, all of them page
+On the supplement cut that returned **7 real onsets in 31.5 seconds**, all of them page
 transitions. Place hits there and nowhere else.
 
 **Never build a texture bed by repeating one sample at a regular interval.** Laying a 0.3s

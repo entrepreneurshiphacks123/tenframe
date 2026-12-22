@@ -18,6 +18,7 @@ spine in one sentence, the script is not ready.
 **2. The hook drops mid-reaction, never mid-introduction.** The first 2 seconds decide retention.
 Never "Welcome to", "Today I'm going to", "Have you ever wondered". Start already inside something
 specific and slightly wrong. The first line implies stakes or a mystery, not context.
+VO line 1 and frames 1-2 carry a BENS hook (`~/.claude/skills/copywriting-engine/bens-method.md`) so the first 6 seconds hold; on-screen hook text still goes in post per Rule 3.
 - Yes: "sorry, okay, give me a second. That temple. That's actual gold."
 - No: "I've travelled back to Thebes in 1332 BC, capital of the New Kingdom."
 

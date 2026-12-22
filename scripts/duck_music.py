@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Duck a music bed under a voiceover. Usage: duck_music.py <vo.wav> <music.wav> <out.wav> [secs]
 
-WHY NOT ffmpeg: `sidechaincompress` hung on this material (2026-08-28, TinyShield Vox). An
+WHY NOT ffmpeg: `sidechaincompress` hung on this material (2026-08-28, supplement Vox). An
 envelope follower here is deterministic, fast, and lets you set attack/release independently so
 the bed dips before a line and recovers into the gaps instead of pumping on every syllable.
 

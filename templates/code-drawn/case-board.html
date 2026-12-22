@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Case board (Style 16, code-drawn)</title>
+<!--
+  CASE BOARD. Paper cards on a dark desk with a moving 3D camera. No AI video, no API spend.
+  Preview:  open this file in Chrome. It plays on a loop. Add ?t=6.5 to freeze one moment.
+  Render:   scripts/capture_html.sh templates/code-drawn/case-board.html out.mp4 1080x1920 30
+  Change:   edit SCENE below and nothing else for a new story. Everything is a pure function of time.
+-->
+<script>
+/* ───────────── EDIT THIS ───────────── */
+window.SCENE = {
+  accent: '#c2371f',
+  label: 'THE CASE',                       // small paper label at the top of the desk
+  hook:  ['First line of', 'the hook.'],   // typed on the torn strip, one entry per line
+  cards: [                                 // 3 to 6 cards. q = front, a = back, img = optional real photo for the back
+    { q: 'Question one?',   a: 'Answer one.' },
+    { q: 'Question two?',   a: 'Answer two.' },
+    { q: 'Question three?', a: 'Answer three.' }
+  ],
+  end: { img: '', lines: ['The answer,', 'in one line.'], small: 'yoursite.com' },
+  // seconds. hook = opening strip, deal = cards land, card = time on each card, end = closing card
+  time: { hook: 3.6, deal: 2.2, card: 2.6, end: 4.0 }
+};
+</script>
+<!--SCENE-OVERRIDE-->
+<style>
+*{box-sizing:border-box;margin:0}html,body{width:100%;height:100%;background:#15130f;overflow:hidden}
+#view{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;perspective:1700px;perspective-origin:50% 42%;background:#15130f}
+#world{position:absolute;left:540px;top:900px;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+#desk{position:absolute;left:-3000px;top:-3000px;width:6000px;height:6000px}
+.paper{position:absolute;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#ece6d8;color:#1d1a16;overflow:hidden}
+.face::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.5;mix-blend-mode:multiply;pointer-events:none}
+.back{transform:rotateY(180deg)}
+.shadow{position:absolute;background:#000;filter:blur(16px);will-change:transform,opacity}
+.q{font:600 72px/1.05 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;padding:46px 40px;letter-spacing:-.01em}
+.num{position:absolute;left:40px;bottom:34px;font:600 30px/1 "Courier New",Courier,monospace;color:#6b6355}
+.a{font:600 72px/1.06 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;padding:46px 40px;letter-spacing:-.01em}
+.a.ph{padding:26px 26px 0;font-size:52px}.a.ph img{display:block;width:100%;height:300px;object-fit:cover;object-position:62% 22%;margin-bottom:22px}
+.strip .face,.lab .face,.endc .face{backface-visibility:visible}
+.strip .t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 64px;font:italic 500 84px/1.14 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;white-space:nowrap}
+.lab .t{position:absolute;inset:0;display:grid;place-items:center;font:700 40px/1 "Courier New",Courier,monospace;letter-spacing:.04em}
+.endc img{display:block;width:100%;object-fit:cover}
+.endc .t{padding:40px 48px 26px;font:600 76px/1.08 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em}
+.endc .s{padding:0 48px;font:600 44px/1.25 -apple-system,"Helvetica Neue",Arial,sans-serif}
+#light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 52% at 50% 40%,rgba(255,226,180,.16),rgba(0,0,0,0) 60%),radial-gradient(95% 72% at 50% 44%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
+</style></head><body><div id="view"><div id="world"><canvas id="desk" width="1500" height="1500"></canvas></div><div id="light"></div></div>
+<script>
+(function(){
+const S=window.SCENE,T=S.time,N=S.cards.length,W=document.getElementById('world');
+/* helpers: every motion eases in AND settles. nothing moves at constant speed. */
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const out=k=>1-Math.pow(1-k,3),io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};   // seeded: frame N is always identical
+/* paper grain */
+(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),r=rng(7),d=x.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=215+r()*40;d.data[i]=v;d.data[i+1]=v*.985;d.data[i+2]=v*.95;d.data[i+3]=255}x.putImageData(d,0,0);document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')')})();
+/* desk: long wood grain */
+(()=>{const c=document.getElementById('desk'),x=c.getContext('2d'),r=rng(21);x.fillStyle='#3a332b';x.fillRect(0,0,1500,1500);for(let i=0;i<5200;i++){const y=r()*1500,l=120+r()*700,X=r()*1700-200;x.strokeStyle=r()<.55?`rgba(12,9,6,${.05+r()*.16})`:`rgba(190,164,130,${.02+r()*.06})`;x.lineWidth=.5+r()*1.5;x.beginPath();x.moveTo(X,y);x.bezierCurveTo(X+l*.3,y+r()*5-2.5,X+l*.6,y+r()*5-2.5,X+l,y+r()*4-2);x.stroke()}})();
+const torn=(seed,n=46,d=3.2)=>{const r=rng(seed),p=[];for(let i=0;i<=n;i++)p.push(`${(i/n*100).toFixed(2)}% ${(r()*d*2).toFixed(2)}%`);for(let i=0;i<=6;i++)p.push(`${(100-r()*.7).toFixed(2)}% ${(i/6*100).toFixed(1)}%`);for(let i=n;i>=0;i--)p.push(`${(i/n*100).toFixed(2)}% ${(100-r()*d*2).toFixed(2)}%`);for(let i=6;i>=0;i--)p.push(`${(r()*.7).toFixed(2)}% ${(i/6*100).toFixed(1)}%`);return'polygon('+p.join(',')+')'};
+const el=(cls,w,h,html)=>{const e=document.createElement('div');e.className='paper '+cls;e.style.cssText=`width:${w}px;height:${h}px;left:${-w/2}px;top:${-h/2}px`;e.innerHTML=html;const s=document.createElement('div');s.className='shadow';s.style.cssText=`width:${w-24}px;height:${h-24}px;left:${12-w/2}px;top:${12-h/2}px`;W.appendChild(s);W.appendChild(e);e._s=s;return e};
+const put=(e,x,y,z,rz,ry=0,lift=0)=>{e.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateZ(${rz}deg) rotateY(${ry}deg)`;/* the shadow is its own sheet on the desk: it slides away and fades as the paper lifts */const s=e._s;s.style.transform=`translate3d(${x+9+lift*.2}px,${y+13+lift*.3}px,1px) rotateZ(${rz}deg) scaleX(${Math.max(.12,Math.abs(Math.cos(ry*Math.PI/180)))})`;s.style.opacity=cl(.68-lift/800,.1,.68);s.style.visibility=e.style.visibility};
+const type=(node,k)=>{const g=node._g||(node._g=[...node.querySelectorAll('i')]);const n=k*g.length;g.forEach((c,i)=>c.style.opacity=cl(n-i))};
+const chars=l=>`<div>${[...l].map(c=>`<i style="font-style:inherit">${c===' '?'&nbsp;':c}</i>`).join('')}</div>`;
+/* pieces */
+const CW=440,CH=500,cols=2,rows=Math.ceil(N/cols),GX=500,GY=570;
+const hookH=130+S.hook.length*98;
+const strip=el('strip',960,hookH,`<div class="face" style="clip-path:${torn(3)}"><div class="t">${S.hook.map(chars).join('')}</div></div>`);
+const lab=el('lab',430,92,`<div class="face" style="clip-path:${torn(9,26,6)}"><div class="t">${S.label}</div></div>`);
+const pos=i=>{const r=Math.floor(i/cols),last=N%cols&&r===rows-1;return[last?0:(i%cols-.5)*GX,(r-(rows-1)/2)*GY+520]};
+const R=rng(5),cards=S.cards.map((c,i)=>{const e=el('card',CW,CH,`<div class="face"><div class="q">${c.q}</div><div class="num">${i+1}</div></div><div class="face back"><div class="a${c.img?' ph':''}">${c.img?`<img src="${c.img}" alt="">`:''}${c.a}</div></div>`);const p=pos(i);return{e,x:p[0],y:p[1],rz:(R()-.5)*7,dir:i%2?1:-1}});
+const EY=(rows/2)*GY+1500,endc=el('endc',900,S.end.img?1085:620,`<div class="face">${S.end.img?`<img src="${S.end.img}" alt="" style="height:800px;object-position:50% 100%">`:''}<div class="t">${S.end.lines.map(chars).join('')}</div><div class="s" style="color:${S.accent}">${S.end.small}</div></div>`);
+/* beats */
+const t1=T.hook,t2=t1+T.deal,t3=t2+N*T.card,END=t3+T.end;
+/* camera keys: [time, x, y, distance, tiltX, rollZ]. x,y is the desk point in the middle of the frame. */
+const K=[[0,0,-470,-160,20,-4],[t1-.6,0,-500,-90,16,-2.5],[t1+.8,0,455,-420,22,2],[t2-.15,0,480,-330,19,0]];
+cards.forEach((c,i)=>{const a=t2+i*T.card;K.push([a+.55,c.x*.96,c.y,640,17,c.dir*-4]);K.push([a+T.card-.35,c.x,c.y+10,720,13,c.dir*-2.5])});
+K.push([t3+.9,0,EY,-40,15,2],[END,0,EY,40,9,0]);
+const cam=t=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],k=io(seg(t,a[0],b[0]));return a.map((v,j)=>j?lerp(v,b[j],k):0)};
+window.seek=ms=>{const t=cl(ms/1000,0,END-.0001),c=cam(t);
+  W.style.transform=`translateZ(${c[3]}px) rotateX(${c[4]}deg) rotateZ(${c[5]}deg) translate3d(${-c[1]}px,${-c[2]}px,0)`;
+  const h=out(seg(t,0,.45));put(strip,0,-560,2+(1-h)*420,lerp(-7,-1.4,h),0,(1-h)*420);type(strip,seg(t,.25,.25+Math.max(1.1,S.hook.join('').length*.034)));
+  const l=out(seg(t,.12,.6));put(lab,-230,-560-hookH/2-90,2+(1-l)*380,lerp(10,2.2,l),0,(1-l)*380);
+  cards.forEach((q,i)=>{const a=t1+.25+i*(T.deal-.9)/N,k=out(seg(t,a,a+.5)),f0=t2+i*T.card+.5,f=io(seg(t,f0,f0+.6)),up=Math.sin(f*Math.PI)*190,z=3+(1-k)*700+up;
+    q.e.style.visibility=t<a?'hidden':'visible';put(q.e,q.x,q.y,z,lerp(q.rz+q.dir*24,q.rz*(1-f*.6),k),180*f*q.dir,(1-k)*700+up)});
+  const e=out(seg(t,t3+.35,t3+.95));endc.style.visibility=t<t3+.35?'hidden':'visible';put(endc,0,EY,3+(1-e)*600,lerp(9,-1.2,e),0,(1-e)*600);type(endc,seg(t,t3+.8,t3+1.5));endc.querySelector('.s').style.opacity=seg(t,t3+1.5,t3+1.8);
+};
+window.LOOP=END*1000;
+/* fit + preview */
+const q=new URLSearchParams(location.search),fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);document.getElementById('view').style.transform=`translate(${(innerWidth-1080*k)/2}px,${(innerHeight-1920*k)/2}px) scale(${k})`};
+addEventListener('resize',fit);fit();
+if(q.has('t'))seek(+q.get('t')*1000);else{seek(0);if(!q.has('capture')){const s=performance.now();(function f(n){seek((n-s)%window.LOOP);requestAnimationFrame(f)})(s)}}
+})();
+</script></body></html>

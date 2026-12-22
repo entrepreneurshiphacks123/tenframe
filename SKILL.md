@@ -1,6 +1,6 @@
 ---
 name: tenframe
-description: Use when planning or storyboarding an AI video or video ad before generating it — building a 10-frame / 15-second "contact sheet" storyboard, then turning it into a Seedance 2.5 (or Veo/Sora) video with a synced voiceover. Triggers on "storyboard", "video ad", "storyboard an ad", "plan a video", "contact sheet", "shot list", "animatic", "seedance prompt", "veo prompt", "tenframe", "AI video plan", "turn this into a video", "origami ad", "paper animation", "slice of life", "day in the life ad", "3D explainer", "explainer short", "history vlog", "time travel vlog", "POV documentary".
+description: Use when planning or storyboarding an AI video or video ad before generating it — building a 10-frame / 15-second "contact sheet" storyboard, then turning it into a Seedance 2.5 (or Veo/Sora) video with a synced voiceover. Triggers on "storyboard", "video ad", "storyboard an ad", "plan a video", "contact sheet", "shot list", "animatic", "seedance prompt", "veo prompt", "tenframe", "AI video plan", "turn this into a video", "origami ad", "paper animation", "slice of life", "day in the life ad", "3D explainer", "explainer short", "history vlog", "time travel vlog", "POV documentary", "stickman", "stick figure", "code-drawn", "animate this with code", "no AI video", "case board", "what can tenframe do".
 ---
 
 # Tenframe — Storyboard → AI Video
@@ -27,7 +27,8 @@ Work in a fresh project folder. Each step has a script — run it.
 
 0. **(Recurring character) Build/load a character sheet FIRST.** If the video features a person who must look consistent (a founder, the user, a spokesperson), lock their likeness before storyboarding — see `references/character-sheet.md` and `scripts/character_sheet/`. If they already have a canonical sheet (kept under `assets/characters/<name>/`, local-only), just load and pass it as the reference image. This is the upstream fix for "the face keeps changing."
 1. **Creative direction (co-write FIRST).** Get the *story* before any pixels (Rule 1). Confirm **aspect ratio + duration** (Rule 2). Present the beat arc as a draft, get approval.
-2. **Pick the STYLE — ASK, never assume.** Present the styles from `references/style-presets.md` as a numbered list with their one-line "user says" triggers, plus "15. Something else (describe it)". Ask which one, and wait for an answer before building anything. If the user already named a look ("make it claymation", "a POV history vlog"), map it to the numbered style, state which one you matched, and confirm. Styles **6, 7, 8 and 14 each pair with their own pipeline file** — read it before boarding:
+   If you already have a 15-second script, it is a ready VO and beat arc for the sheet.
+2. **Pick the STYLE — ASK, never assume.** Present the styles from `references/style-presets.md` as a numbered list with their one-line "user says" triggers, plus "17. Something else (describe it)". If the user asks what this skill can do, show them this list. Ask which one, and wait for an answer before building anything. If the user already named a look ("make it claymation", "a POV history vlog"), map it to the numbered style, state which one you matched, and confirm. Styles **6, 7, 8, 14, 15 and 16 each pair with their own pipeline file** — read it before boarding:
 
    | # | Style | Also read |
    |---|---|---|
@@ -45,10 +46,13 @@ Work in a fresh project folder. Each step has a script — run it.
    | 12 | In-Car Confessional | none |
    | 13 | Two-Hander Podcast | none |
    | 14 | Vox-Style Motion Explainer | `references/vox-explainer.md` |
+   | 15 | Stickman Kinetic Explainer (faceless line animation) | `references/stickman.md` |
+   | 16 | Code-Drawn Film (you write the animation, no AI video, no API cost) | `references/code-drawn.md` |
 
 3. **Build the sheet prompt** — fill `references/storyboard-anatomy.md` with a style block from `references/style-presets.md`.
 4. **Generate the sheet, then STOP and get approval (Gate B, Rule 1).** Show the user the sheet and wait for a yes before step 5. — **`scripts/gen_sheet_seedream.sh <prompt.txt> <sheet.png> [w] [h] [ref1 ref2 ...]` is the DEFAULT for every sheet** (Seedream; passing refs switches it to the v5 edit endpoint, up to 10). Pass the real product image as a reference (Rule 4). `scripts/gen_sheet.sh` (gpt-image-2) is legacy fallback only, and never for photoreal humans headed to Seedance (Rule 11).
 5. **Write + generate the VO** — `scripts/gen_vo.sh <vo.txt> <vo.mp3> [voice]`.
+   VO line 1 and frames 1-2 carry a BENS hook (Big, Easy, New or Safe: the hook promises at least one) so the first 6 seconds hold; on-screen hook text still goes in post per Rule 3.
 6. **Convert to Seedance prompt(s)** — `references/seedance-conversion.md`. Seedance 2.5 renders up to 30s in ONE pass: a 30s spot = two 15s sheets passed together in one prompt. Beyond 30s = multiple clips.
 7. **Render** — `scripts/render_seedance.sh <prompt.txt> <clip.mp4> <duration> <aspect> <sheet.png> [product.png] [person.png]`.
 8. **Assemble** — `scripts/assemble.sh <final.mp4> <vo.mp3> <clip1.mp4> [clip2.mp4 ...]` (concats clips, fits VO to length, mixes VO over ducked ambient). Optional music bed: `TENFRAME_MUSIC=bed.mp3` (see `gen_music.sh`), sidechain-ducked under the VO.
@@ -62,7 +66,7 @@ Work in a fresh project folder. Each step has a script — run it.
    - **Gate A, the script.** Never board before the beat arc is agreed.
    - **Gate B, the storyboard.** After the sheet renders, **PUT IT IN FRONT OF THE USER AND WAIT.** Reading the file into your own context is not showing it, that only shows you. Open it (`open` on macOS, `xdg-open` on Linux, `start` on Windows) or send it as a file, then stop. Do not write the Seedance prompt, do not fire a render, do not generate plates. The sheet costs cents and the render costs dollars, so the board is the last cheap place to catch a wrong character, a wrong product, a dead beat or a crossed axis.
 
-   The violation, by name: generating the sheet and firing the render in the same turn because the script was already approved. Script approval is not board approval. It happened on the TinyShield explainer, 2026-08-25, and the render fired on a board the user had never seen.
+   The violation, by name: generating the sheet and firing the render in the same turn because the script was already approved. Script approval is not board approval. It happened on the supplement explainer, 2026-08-25, and the render fired on a board the user had never seen.
 
    **A cleared blocker is not an approval.** If you asked a question to unblock yourself ("what is the promo code?", "which aspect ratio?") and the user answers it, they answered that question. They did not approve the work. Approval is the user saying yes to the specific artifact in front of them. Nothing else counts, and their continuing to give you direction is not it either.
 
@@ -84,7 +88,7 @@ Work in a fresh project folder. Each step has a script — run it.
 
    **EXCEPTION: Style 14 (Vox) ships WITHOUT burned-in captions.** Steven's call, 2026-08-28. That format bakes its copy into the poster stills, so the on-screen words are already there, already sized, already part of the design. Adding a caption band under them double-prints the message and fights a layout that was composed full-frame. The muted-feed argument is already satisfied by the posters. Do not offer captions on a Vox cut, and do not reserve a caption band when composing its posters.
 
-14. **End-frame conditioning beats a camera move — and it moves your VO timing.** Panning a camera over a finished poster is a slideshow. Passing that poster as the **end frame** (`render_i2v_kling.sh` / `render_i2v_endframe.sh`) makes the model ASSEMBLE it: elements slide in, letters land word by word, ticks stamp down a list, a circle draws itself. That is the technique that made the TinyShield Vox spot read as motion design instead of a deck.
+14. **End-frame conditioning beats a camera move — and it moves your VO timing.** Panning a camera over a finished poster is a slideshow. Passing that poster as the **end frame** (`render_i2v_kling.sh` / `render_i2v_endframe.sh`) makes the model ASSEMBLE it: elements slide in, letters land word by word, ticks stamp down a list, a circle draws itself. That is the technique that made the supplement Vox spot read as motion design instead of a deck.
 
    **The consequence you must plan for: the poster is only fully on screen in the LAST ~1s of its clip.** Everything before it is assembly. So a voiceover written against beat STARTS lands a full beat early, every time. On that build "glutathione" was spoken at 11.98s while the GLUTATHIONE poster arrived at 24s. Generate **one VO file per line**, place each so it FINISHES as its poster settles, and verify with `silencedetect` against the real clip boundaries instead of trusting the plan. Also check the script ORDER against the POSTER order: a line about competitors playing over a poster of your own product is a mismatch no re-timing can fix.
 
@@ -92,13 +96,16 @@ Work in a fresh project folder. Each step has a script — run it.
 ## Reference files
 - `references/storyboard-anatomy.md` — sheet spec + the prompt template
 - `references/ai-tells.md` — **the QC layer.** The one named giveaway that kills each format (eyes that never break, dialogue that never overlaps, motion with no weight, clay that is too clean) and the cheap fix for each. Run it before anything goes live.
-- `references/style-presets.md` — **the style menu (Step 2).** 14 blocks: Premium 3D / Claymation / UGC / POV Ad / Origami Paper-Craft / Cinematic Slice-of-Life / Exaggerated 3D Explainer / POV Documentary / 2D Cel Body-World / Chalkboard / Brick-Built Toy / In-Car / Two-Hander Podcast / Vox-Style Motion Explainer
+- `references/style-presets.md` — **the style menu (Step 2).** 16 blocks: Premium 3D / Claymation / UGC / POV Ad / Origami Paper-Craft / Cinematic Slice-of-Life / Exaggerated 3D Explainer / POV Documentary / 2D Cel Body-World / Chalkboard / Brick-Built Toy / In-Car / Two-Hander Podcast / Vox-Style Motion Explainer / Stickman Kinetic Explainer / Code-Drawn Film
 - `references/scriptcraft.md` — **how to write the thing before you render it.** The 6 laws, the banned AI tells, the per-beat formula, and what changes when the script is an ad. Read before writing any narrative script; mandatory for styles 7 and 8
 - `references/explainer-3d.md` — **Style 7:** vertical 3D explainer. Idea filter, character bible + drift table, shot vocabulary, one-pass vs per-shot routes, QC gate
 - `references/pov-doc.md` — **Style 8:** first-person POV documentary. The host fork (synthetic on Seedance vs a real face on Runway/Kling/Veo), voice routes, per-scene issue checklist, fal cost ladder
 - `references/slice-of-life.md` — the slice-of-life format: per-beat rendering (3-5 beats hard-cut, not one 15s prompt), synthetic character identity sheets for invented archetypes, between-beat continuity rules, 5-point audit, DTC recipes. Read before boarding any day-in-the-life / ritual / quiet-moment ad.
 - `references/walk-and-talk.md` — what a walk-and-talk is + how to board motion (arrows, camera moves, station blocking). Read before boarding any walking/moving shot.
 - `references/seedance-conversion.md` — storyboard → Seedance 2.5: the `[Image1]`/`[Video1]`/`[Audio1]` reference grammar, camera language, fal endpoints + pricing
+- `references/stickman.md` — **Style 15:** faceless stick-figure line animation. Setup gate (ratio + theme, never silent), the character lock repeated per prompt, the color-notation and pure-canvas traps, `rapid scene changes` wording, density law, QC gate. The one style with no likeness gate.
+- `references/code-drawn.md` — **Style 16:** the whole shot is drawn in HTML by you and captured frame by frame. Free to render, spells everything right. Ships with a working template in `templates/code-drawn/`.
+- `references/cutting-rules.md` — **how to cut any film so it looks edited, not assembled.** Shot length, holds, repeats, camera, which engine for which shot. Read before Step 8 on anything with more than one clip.
 - `references/character-sheet.md` — **Step 0:** build a photoreal likeness lock for a recurring character (real face → retouch → pupil-level → turnaround + expressions + full-body). Also covers the **Seedance likeness gate**, the synthetic-character fast path via Seedream, and the **Wan + LoRA scale path** for campaigns. Read before any video featuring a recurring person.
 
 ## Scripts (`scripts/`)
@@ -111,7 +118,12 @@ Work in a fresh project folder. Each step has a script — run it.
 | `assemble.sh` | Concat clips + fit VO + mix VO over ducked ambient |
 | `render_i2v_kling.sh` | **Kling v2.5 turbo pro i2v with a TAIL FRAME** — animates INTO a designed composition. Accepts faces where ByteDance rejects them. Duration is "5" or "10" ONLY; native 1080x1920 |
 | `render_i2v_endframe.sh` | Same end-frame technique on Seedance, when you need a duration Kling cannot give you |
+| `slice_sheet.py` | Slice a contact sheet into individual panel images for per-shot referencing. Passing the whole grid transfers STYLE but not BLOCKING — each panel is ~260x180 in the sheet and gets downsampled again. See `references/stickman.md` § Slice the board |
 | `capture_html.sh` | Frame-perfect CDP capture of an HTML animatic (crisp type, free re-renders) |
+| `cut_gate.py` | Checks a finished film for the picture mistakes people notice: shots too short, the same picture twice, text gone too fast. `python3 scripts/cut_gate.py film.mp4` |
+| `render_h3.sh` | Second renderer (MiniMax H3 on fal), up to 15s and 4K. Use it when Seedance rejects a render or you want more resolution for less money |
+| `render_i2v_travel.sh` | One start frame, camera travels INTO the scene (walkthroughs) |
+| `render_muse.py` | Muse Video 2 on fal. Best for one physical action: something slides, drops, pours or shuts |
 | `gen_music.sh` | Instrumental bed via fal ACE-Step. Keep it instrumental: vocals fight the VO |
 | `gen_captions.sh` | Forced-alignment captions from the FINAL VO (Rule 13) |
 | `motion_onsets.py` | Frame-difference peaks — the only moments an SFX hit can land on. Few onsets = continuous motion = do not build an SFX bed |
@@ -125,17 +137,11 @@ Work in a fresh project folder. Each step has a script — run it.
 - Describing the product in words instead of passing its image → wrong product.
 - Timing the VO to when each beat BEGINS, on a cut built from end frames → every line lands a beat early (Rule 14).
 - Building an SFX bed by repeating one sample at a regular interval → it comb-filters into an audible pitched tone. Measure peak/median on the bed; under ~30x is noise, hundreds means you made a note.
+- Running ANY paid render in the FOREGROUND. The 10-minute tool limit kills the polling loop, you lose the `status_url`, and the job finishes on fal with nobody listening — billed, undelivered. A 30s/720p Seedance pass exceeds it; so does a **15s/2K H3 pass**, which is why "only for anything over 15s" was the wrong rule and cost a second render. **Every `render_*.sh` call runs detached. No duration or price is low enough to be an exception.**
 - Hand-rolling the fal/ffmpeg commands on Sonnet → the bundled scripts exist because those commands have sharp edges. Run them.
 
-## Editing & QC: Diffusion Studio (added 2026-08-12)
-For composition, editing and media QC, prefer the **Diffusion Studio `dapi` CLI**
-(installed: app + `dapi` on PATH; skill lives at `~/dev/MCB/basis/.claude/skills/editor/`
-— PromptScript skills can't install globally, so invoke it when working in that repo,
-or run `dapi` directly anywhere). What it replaces/upgrades in this pipeline:
-- **Audio QC you can't do by transcript alone**: `dapi media listen` answers "is there
-  clapping / reverb / a register problem in this track" with timestamps. Use it on
-  every VO master BEFORE shipping (this gap cost a full delivery cycle on 2026-08-12).
-- **True karaoke captions**: `dapi media transcribe` gives word-level timings.
-- **Frame-accurate composition**: JSX timelines via `dapi mount` + `dapi node render`
-  replace the Playwright realtime-capture pipeline (which can drift on <video> decode).
-- **Verification**: `dapi node capture` for frames; `dapi media grab --auto` for QC strips.
+## After the render
+1. Play the whole film once with the sound on and once muted.
+2. Run `python3 scripts/cut_gate.py final.mp4` and look at every flag. A flag is a question, not a verdict: a long pan over one scene can trip it.
+3. Check the style's one tell in `references/ai-tells.md`.
+4. Show the user the finished file and say plainly what you checked and what you did not.
